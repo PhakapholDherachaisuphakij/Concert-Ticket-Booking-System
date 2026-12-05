@@ -1,0 +1,34 @@
+{
+  "items": [
+    {
+      "id": "1",
+      "title": "Sample Item Alpha",
+      "description": "Generic starter item used to verify list, detail, search, and cart flows.",
+      "category": "general",
+      "price": 1200,
+      "stock": 25,
+      "status": "active",
+      "createdAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "2",
+      "title": "Sample Item Beta",
+      "description": "Second sample item for testing category filtering and checkout.",
+      "category": "featured",
+      "price": 2500,
+      "stock": 10,
+      "status": "active",
+      "createdAt": "2026-01-02T00:00:00.000Z"
+    },
+    {
+      "id": "3",
+      "title": "Sample Item Gamma",
+      "description": "Archived or low-stock example item for admin management testing.",
+      "category": "general",
+      "price": 850,
+      "stock": 0,
+      "status": "inactive",
+      "createdAt": "2026-01-03T00:00:00.000Z"
+    }
+  ]
+}
