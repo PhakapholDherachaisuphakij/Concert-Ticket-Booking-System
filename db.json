@@ -1,33 +1,268 @@
 {
-  "items": [
+  "concerts": [
     {
       "id": "1",
-      "title": "Sample Item Alpha",
-      "description": "Generic starter item used to verify list, detail, search, and cart flows.",
-      "category": "general",
-      "price": 1200,
-      "stock": 25,
+      "title": "Neon Echoes World Tour 2026",
+      "artist": "The Midnight Pulse",
+      "venue": "Impact Arena, Muang Thong Thani",
+      "date": "2026-08-15T19:00:00.000Z",
+      "genre": "synthwave",
+      "price": 3500,
+      "availableSeats": 120,
+      "totalSeats": 500,
+      "isHot": true,
       "status": "active",
-      "createdAt": "2026-01-01T00:00:00.000Z"
+      "description": "Experience an electrifying synthwave night with full laser production and special guest performers.",
+      "createdAt": "2026-01-05T10:00:00.000Z"
     },
     {
       "id": "2",
-      "title": "Sample Item Beta",
-      "description": "Second sample item for testing category filtering and checkout.",
-      "category": "featured",
-      "price": 2500,
-      "stock": 10,
+      "title": "Bangkok Indie Fest Vol. 4",
+      "artist": "Velvet Horizon & Friends",
+      "venue": "Union Hall, Union Mall",
+      "date": "2026-09-02T18:00:00.000Z",
+      "genre": "indie",
+      "price": 1800,
+      "availableSeats": 85,
+      "totalSeats": 300,
+      "isHot": true,
       "status": "active",
-      "createdAt": "2026-01-02T00:00:00.000Z"
+      "description": "Six indie bands sharing one stage for an unforgettable evening of live music.",
+      "createdAt": "2026-01-08T10:00:00.000Z"
     },
     {
       "id": "3",
-      "title": "Sample Item Gamma",
-      "description": "Archived or low-stock example item for admin management testing.",
-      "category": "general",
-      "price": 850,
-      "stock": 0,
+      "title": "Symphony Under the Stars",
+      "artist": "Royal Chamber Orchestra",
+      "venue": "Thailand Cultural Centre",
+      "date": "2026-09-18T19:30:00.000Z",
+      "genre": "classical",
+      "price": 2400,
+      "availableSeats": 60,
+      "totalSeats": 250,
+      "isHot": false,
+      "status": "active",
+      "description": "A curated classical repertoire featuring timeless film scores and orchestral masterpieces.",
+      "createdAt": "2026-01-10T10:00:00.000Z"
+    },
+    {
+      "id": "4",
+      "title": "Crimson Stage Live in Bangkok",
+      "artist": "Kuro & The Sparks",
+      "venue": "Thunder Dome",
+      "date": "2026-10-03T19:00:00.000Z",
+      "genre": "rock",
+      "price": 2900,
+      "availableSeats": 45,
+      "totalSeats": 400,
+      "isHot": true,
+      "status": "active",
+      "description": "High-energy alternative rock concert celebrating their latest studio album.",
+      "createdAt": "2026-01-12T10:00:00.000Z"
+    },
+    {
+      "id": "5",
+      "title": "Golden Hour Acoustic Night",
+      "artist": "Narin Acoustic Trio",
+      "venue": "Lido Connect Hall 2",
+      "date": "2026-10-14T20:00:00.000Z",
+      "genre": "acoustic",
+      "price": 1200,
+      "availableSeats": 50,
+      "totalSeats": 150,
+      "isHot": false,
+      "status": "active",
+      "description": "An intimate acoustic showcase with stripped-back arrangements and storytelling.",
+      "createdAt": "2026-01-15T10:00:00.000Z"
+    },
+    {
+      "id": "6",
+      "title": "Starlight Pop Carnival",
+      "artist": "Luna & Sky",
+      "venue": "Rajamangala National Stadium",
+      "date": "2026-11-01T18:30:00.000Z",
+      "genre": "pop",
+      "price": 4500,
+      "availableSeats": 320,
+      "totalSeats": 1000,
+      "isHot": true,
+      "status": "active",
+      "description": "The biggest pop festival of the year featuring dazzling choreography and fireworks.",
+      "createdAt": "2026-01-18T10:00:00.000Z"
+    },
+    {
+      "id": "7",
+      "title": "Blue Note Jazz Sessions",
+      "artist": "Siam Jazz Collective",
+      "venue": "Scala Jazz Lounge",
+      "date": "2026-11-12T20:30:00.000Z",
+      "genre": "jazz",
+      "price": 1600,
+      "availableSeats": 30,
+      "totalSeats": 120,
+      "isHot": false,
+      "status": "active",
+      "description": "Smooth saxophone, upright bass, and late-night jazz improvisation.",
+      "createdAt": "2026-01-20T10:00:00.000Z"
+    },
+    {
+      "id": "8",
+      "title": "Cybernetic Bass Festival",
+      "artist": "DJ Volt & Subzero",
+      "venue": "BITEC Bangna Hall 98",
+      "date": "2026-11-25T21:00:00.000Z",
+      "genre": "electronic",
+      "price": 2200,
+      "availableSeats": 180,
+      "totalSeats": 600,
+      "isHot": true,
+      "status": "active",
+      "description": "Immersive 360-degree visual stage with top electronic and drum-and-bass acts.",
+      "createdAt": "2026-01-22T10:00:00.000Z"
+    },
+    {
+      "id": "9",
+      "title": "Echoes of Nostalgia 90s",
+      "artist": "Retro Rewind",
+      "venue": "Paragon Hall",
+      "date": "2026-12-05T19:00:00.000Z",
+      "genre": "pop",
+      "price": 2000,
+      "availableSeats": 0,
+      "totalSeats": 350,
+      "isHot": false,
       "status": "inactive",
+      "description": "Sold-out throwback concert celebrating classic 90s hits.",
+      "createdAt": "2026-01-25T10:00:00.000Z"
+    },
+    {
+      "id": "10",
+      "title": "Winter Solstice Rock Gala",
+      "artist": "Iron Lotus",
+      "venue": "Impact Exhibition Hall 5",
+      "date": "2026-12-20T19:00:00.000Z",
+      "genre": "rock",
+      "price": 3100,
+      "availableSeats": 95,
+      "totalSeats": 450,
+      "isHot": false,
+      "status": "active",
+      "description": "Year-end rock celebration with pyrotechnics and extended encore sets.",
+      "createdAt": "2026-01-28T10:00:00.000Z"
+    }
+  ],
+  "bookings": [
+    {
+      "id": "b1",
+      "userId": "u2",
+      "concertId": "1",
+      "seatCount": 2,
+      "totalPrice": 7000,
+      "status": "confirmed",
+      "bookedAt": "2026-02-01T12:00:00.000Z"
+    },
+    {
+      "id": "b2",
+      "userId": "u3",
+      "concertId": "2",
+      "seatCount": 1,
+      "totalPrice": 1800,
+      "status": "confirmed",
+      "bookedAt": "2026-02-02T14:30:00.000Z"
+    },
+    {
+      "id": "b3",
+      "userId": "u2",
+      "concertId": "4",
+      "seatCount": 3,
+      "totalPrice": 8700,
+      "status": "confirmed",
+      "bookedAt": "2026-02-03T09:15:00.000Z"
+    },
+    {
+      "id": "b4",
+      "userId": "u3",
+      "concertId": "6",
+      "seatCount": 2,
+      "totalPrice": 9000,
+      "status": "pending",
+      "bookedAt": "2026-02-04T16:45:00.000Z"
+    },
+    {
+      "id": "b5",
+      "userId": "u2",
+      "concertId": "3",
+      "seatCount": 1,
+      "totalPrice": 2400,
+      "status": "confirmed",
+      "bookedAt": "2026-02-05T11:20:00.000Z"
+    },
+    {
+      "id": "b6",
+      "userId": "u3",
+      "concertId": "5",
+      "seatCount": 2,
+      "totalPrice": 2400,
+      "status": "cancelled",
+      "bookedAt": "2026-02-06T18:00:00.000Z"
+    },
+    {
+      "id": "b7",
+      "userId": "u2",
+      "concertId": "7",
+      "seatCount": 2,
+      "totalPrice": 3200,
+      "status": "confirmed",
+      "bookedAt": "2026-02-07T13:10:00.000Z"
+    },
+    {
+      "id": "b8",
+      "userId": "u3",
+      "concertId": "8",
+      "seatCount": 4,
+      "totalPrice": 8800,
+      "status": "confirmed",
+      "bookedAt": "2026-02-08T19:05:00.000Z"
+    },
+    {
+      "id": "b9",
+      "userId": "u2",
+      "concertId": "10",
+      "seatCount": 1,
+      "totalPrice": 3100,
+      "status": "pending",
+      "bookedAt": "2026-02-09T10:50:00.000Z"
+    },
+    {
+      "id": "b10",
+      "userId": "u3",
+      "concertId": "1",
+      "seatCount": 1,
+      "totalPrice": 3500,
+      "status": "confirmed",
+      "bookedAt": "2026-02-10T15:40:00.000Z"
+    }
+  ],
+  "users": [
+    {
+      "id": "u1",
+      "username": "admin",
+      "password": "1234",
+      "role": "admin",
+      "createdAt": "2026-01-01T00:00:00.000Z"
+    },
+    {
+      "id": "u2",
+      "username": "pk",
+      "password": "1234",
+      "role": "user",
+      "createdAt": "2026-01-02T00:00:00.000Z"
+    },
+    {
+      "id": "u3",
+      "username": "mix",
+      "password": "1234",
+      "role": "user",
       "createdAt": "2026-01-03T00:00:00.000Z"
     }
   ]

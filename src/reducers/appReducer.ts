@@ -1,24 +1,42 @@
-import type { AppAction, AppState } from '@/types/item.type';
+import type { AppAction, AppState } from '@/types/concert.type';
 
 export const initialAppState: AppState = {
+  currentUser: null,
   cart: [],
 };
 
 export function appReducer(state: AppState, action: AppAction): AppState {
   switch (action.type) {
+    case 'LOGIN': {
+      return {
+        ...state,
+        currentUser: action.payload,
+      };
+    }
+
+    case 'LOGOUT': {
+      return {
+        ...state,
+        currentUser: null,
+      };
+    }
+
     case 'ADD_TO_CART': {
-      const { item, quantity = 1 } = action.payload;
-      if (quantity <= 0) {
+      const { concert, quantity = 1 } = action.payload;
+      if (quantity <= 0 || concert.availableSeats <= 0) {
         return state;
       }
 
-      const existing = state.cart.find((entry) => entry.item.id === item.id);
+      const existing = state.cart.find((entry) => entry.concert.id === concert.id);
       if (existing) {
         return {
           ...state,
           cart: state.cart.map((entry) =>
-            entry.item.id === item.id
-              ? { ...entry, quantity: Math.min(entry.quantity + quantity, item.stock) }
+            entry.concert.id === concert.id
+              ? {
+                  ...entry,
+                  quantity: Math.min(entry.quantity + quantity, concert.availableSeats),
+                }
               : entry,
           ),
         };
@@ -28,7 +46,7 @@ export function appReducer(state: AppState, action: AppAction): AppState {
         ...state,
         cart: [
           ...state.cart,
-          { item, quantity: Math.min(quantity, Math.max(item.stock, 1)) },
+          { concert, quantity: Math.min(quantity, concert.availableSeats) },
         ],
       };
     }
@@ -36,24 +54,24 @@ export function appReducer(state: AppState, action: AppAction): AppState {
     case 'REMOVE_FROM_CART': {
       return {
         ...state,
-        cart: state.cart.filter((entry) => entry.item.id !== action.payload.itemId),
+        cart: state.cart.filter((entry) => entry.concert.id !== action.payload.concertId),
       };
     }
 
     case 'UPDATE_CART_QUANTITY': {
-      const { itemId, quantity } = action.payload;
+      const { concertId, quantity } = action.payload;
       if (quantity <= 0) {
         return {
           ...state,
-          cart: state.cart.filter((entry) => entry.item.id !== itemId),
+          cart: state.cart.filter((entry) => entry.concert.id !== concertId),
         };
       }
 
       return {
         ...state,
         cart: state.cart.map((entry) =>
-          entry.item.id === itemId
-            ? { ...entry, quantity: Math.min(quantity, entry.item.stock) }
+          entry.concert.id === concertId
+            ? { ...entry, quantity: Math.min(quantity, entry.concert.availableSeats) }
             : entry,
         ),
       };

@@ -1,64 +1,74 @@
 import { createBrowserRouter } from 'react-router';
 import { AppLayout } from '@/components/AppLayout';
 import { LoadingScreen } from '@/components/LoadingScreen';
-import { AdminItemListPage } from '@/pages/AdminItemListPage';
+import { AdminConcertListPage } from '@/pages/AdminConcertListPage';
 import { CheckoutPage } from '@/pages/CheckoutPage';
+import { ConcertDetailPage } from '@/pages/ConcertDetailPage';
+import { ConcertFormPage } from '@/pages/ConcertFormPage';
+import { ConcertListPage } from '@/pages/ConcertListPage';
 import { ErrorPage } from '@/pages/ErrorPage';
-import { ItemDetailPage } from '@/pages/ItemDetailPage';
-import { ItemFormPage } from '@/pages/ItemFormPage';
-import { ItemListPage } from '@/pages/ItemListPage';
+import { LoginPage } from '@/pages/LoginPage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
+import { RegisterPage } from '@/pages/RegisterPage';
 import {
-  adminItemsAction,
-  adminItemsLoader,
-  itemDetailLoader,
-  itemFormAction,
-  itemFormLoader,
-  itemsLoader,
-} from '@/routes/itemRoutes';
+  adminConcertsAction,
+  adminConcertsLoader,
+  concertDetailLoader,
+  concertFormAction,
+  concertFormLoader,
+  concertsLoader,
+} from '@/routes/concertRoutes';
 
 export const router = createBrowserRouter([
   {
     path: '/',
-    Component: AppLayout,
-    ErrorBoundary: ErrorPage,
+    element: <AppLayout />,
+    errorElement: <ErrorPage />,
     HydrateFallback: LoadingScreen,
     children: [
       {
         index: true,
-        Component: ItemListPage,
-        loader: itemsLoader,
+        element: <ConcertListPage />,
+        loader: concertsLoader,
       },
       {
-        path: 'items/:id',
-        Component: ItemDetailPage,
-        loader: itemDetailLoader,
+        path: 'concerts/:id',
+        element: <ConcertDetailPage />,
+        loader: concertDetailLoader,
       },
       {
         path: 'checkout',
-        Component: CheckoutPage,
+        element: <CheckoutPage />,
+      },
+      {
+        path: 'login',
+        element: <LoginPage />,
+      },
+      {
+        path: 'register',
+        element: <RegisterPage />,
       },
       {
         path: 'admin',
-        Component: AdminItemListPage,
-        loader: adminItemsLoader,
-        action: adminItemsAction,
+        element: <AdminConcertListPage />,
+        loader: adminConcertsLoader,
+        action: adminConcertsAction,
       },
       {
-        path: 'admin/items/new',
-        Component: ItemFormPage,
-        loader: itemFormLoader,
-        action: itemFormAction,
+        path: 'admin/concerts/new',
+        element: <ConcertFormPage />,
+        loader: concertFormLoader,
+        action: concertFormAction,
       },
       {
-        path: 'admin/items/:id/edit',
-        Component: ItemFormPage,
-        loader: itemFormLoader,
-        action: itemFormAction,
+        path: 'admin/concerts/:id/edit',
+        element: <ConcertFormPage />,
+        loader: concertFormLoader,
+        action: concertFormAction,
       },
       {
         path: '*',
-        Component: NotFoundPage,
+        element: <NotFoundPage />,
       },
     ],
   },

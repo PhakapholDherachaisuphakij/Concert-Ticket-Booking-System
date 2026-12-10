@@ -1,106 +1,98 @@
 import { Link } from 'react-router';
-import { useAppDispatch, useAppState } from '@/context/AppContext';
+import { Button } from '@/components/Button';
+import { useCart } from '@/context/AppContext';
+import styles from '@/styles/pages/CheckoutPage.module.css';
 import { formatCurrency } from '@/utils/formatters';
 
 export function CheckoutPage() {
-  const { cart } = useAppState();
-  const dispatch = useAppDispatch();
-
-  const totalAmount = cart.reduce(
-    (sum, entry) => sum + entry.item.price * entry.quantity,
-    0,
-  );
+  const { cart, totalAmount, dispatch } = useCart();
 
   if (cart.length === 0) {
     return (
-      <section className="page state-page">
-        <h1>Your Cart is Empty</h1>
-        <p className="muted">Add items from the catalog to review them here.</p>
-        <Link to="/" className="btn btn-primary">
-          Browse Items
+      <section className={styles.emptyState}>
+        <h1>ตะกร้าของคุณยังว่างอยู่</h1>
+        <p className={styles.muted}>เลือกบัตรคอนเสิร์ตจากหน้าหลักเพื่อตรวจสอบรายการที่นี่</p>
+        <Link to="/" className={styles.browseLink}>
+          เลือกดูคอนเสิร์ต
         </Link>
       </section>
     );
   }
 
   return (
-    <section className="page">
-      <div className="page-header">
+    <section>
+      <div className={styles.header}>
         <div>
-          <h1>Checkout Summary</h1>
-          <p className="muted">Review quantities or clear your cart.</p>
+          <h1>สรุปรายการสั่งซื้อ</h1>
+          <p className={styles.muted}>ตรวจสอบจำนวนบัตรหรือล้างรายการในตะกร้า</p>
         </div>
-        <button
-          type="button"
-          className="btn btn-secondary"
-          onClick={() => dispatch({ type: 'CLEAR_CART' })}
-        >
-          Clear Cart
-        </button>
+        <Button variant="secondary" onClick={() => dispatch({ type: 'CLEAR_CART' })}>
+          ล้างตะกร้า
+        </Button>
       </div>
 
-      <div className="table-wrapper">
-        <table className="data-table">
+      <div className={styles.tableWrapper}>
+        <table className={styles.table}>
           <thead>
             <tr>
-              <th>Item</th>
-              <th>Unit Price</th>
-              <th>Quantity</th>
-              <th>Subtotal</th>
+              <th>คอนเสิร์ต</th>
+              <th>ราคาต่อใบ</th>
+              <th>จำนวนบัตร</th>
+              <th>ราคารวม</th>
               <th />
             </tr>
           </thead>
           <tbody>
-            {cart.map(({ item, quantity }) => (
-              <tr key={item.id}>
+            {cart.map(({ concert, quantity }) => (
+              <tr key={concert.id}>
                 <td>
-                  <Link to={`/items/${item.id}`}>{item.title}</Link>
+                  <Link to={`/concerts/${concert.id}`}>{concert.title}</Link>
                 </td>
-                <td>{formatCurrency(item.price)}</td>
+                <td>{formatCurrency(concert.price)}</td>
                 <td>
-                  <div className="qty-controls">
-                    <button
-                      type="button"
-                      className="btn btn-secondary"
+                  <div className={styles.qtyControls}>
+                    <Button
+                      variant="secondary"
+                      size="sm"
                       onClick={() =>
                         dispatch({
                           type: 'UPDATE_CART_QUANTITY',
-                          payload: { itemId: item.id, quantity: quantity - 1 },
+                          payload: { concertId: concert.id, quantity: quantity - 1 },
                         })
                       }
                     >
                       -
-                    </button>
+                    </Button>
                     <span>{quantity}</span>
-                    <button
-                      type="button"
-                      className="btn btn-secondary"
-                      disabled={quantity >= item.stock}
+                    <Button
+                      variant="secondary"
+                      size="sm"
+                      disabled={quantity >= concert.availableSeats}
                       onClick={() =>
                         dispatch({
                           type: 'UPDATE_CART_QUANTITY',
-                          payload: { itemId: item.id, quantity: quantity + 1 },
+                          payload: { concertId: concert.id, quantity: quantity + 1 },
                         })
                       }
                     >
                       +
-                    </button>
+                    </Button>
                   </div>
                 </td>
-                <td>{formatCurrency(item.price * quantity)}</td>
+                <td>{formatCurrency(concert.price * quantity)}</td>
                 <td>
-                  <button
-                    type="button"
-                    className="btn btn-danger"
+                  <Button
+                    variant="danger"
+                    size="sm"
                     onClick={() =>
                       dispatch({
                         type: 'REMOVE_FROM_CART',
-                        payload: { itemId: item.id },
+                        payload: { concertId: concert.id },
                       })
                     }
                   >
-                    Remove
-                  </button>
+                    ลบ
+                  </Button>
                 </td>
               </tr>
             ))}
@@ -108,15 +100,9 @@ export function CheckoutPage() {
         </table>
       </div>
 
-      <div className="checkout-footer">
-        <strong>Total: {formatCurrency(totalAmount)}</strong>
-        <button
-          type="button"
-          className="btn btn-primary"
-          onClick={() => dispatch({ type: 'CLEAR_CART' })}
-        >
-          Confirm Order
-        </button>
+      <div className={styles.footer}>
+        <strong>ยอดรวมทั้งหมด: {formatCurrency(totalAmount)}</strong>
+        <Button onClick={() => dispatch({ type: 'CLEAR_CART' })}>ยืนยันคำสั่งซื้อ</Button>
       </div>
     </section>
   );

@@ -1,43 +1,81 @@
 import { NavLink } from 'react-router';
-import { useAppState } from '@/context/AppContext';
+import { Badge } from '@/components/Badge';
+import { Button } from '@/components/Button';
+import { useAuth, useCart } from '@/context/AppContext';
+import styles from '@/styles/components/Navbar.module.css';
 
 export function Navbar() {
-  const { cart } = useAppState();
-  const totalCount = cart.reduce((sum, entry) => sum + entry.quantity, 0);
+  const { user, isAuthenticated, isAdmin, logout } = useAuth();
+  const { totalCount } = useCart();
 
   return (
-    <header className="navbar">
-      <div className="navbar-inner">
-        <NavLink to="/" className="navbar-brand">
-          Starter Template
+    <header className={styles.navbar}>
+      <div className={styles.inner}>
+        <NavLink to="/" className={styles.brand}>
+          ระบบจองบัตรคอนเสิร์ต
         </NavLink>
 
-        <nav className="navbar-links" aria-label="Primary navigation">
+        <nav className={styles.links} aria-label="เมนูหลัก">
           <NavLink
             to="/"
             end
             className={({ isActive }) =>
-              isActive ? 'nav-link active' : 'nav-link'
+              `${styles.navLink} ${isActive ? styles.active : ''}`.trim()
             }
           >
-            Items
+            คอนเสิร์ต
           </NavLink>
-          <NavLink
-            to="/admin"
-            className={({ isActive }) =>
-              isActive ? 'nav-link active' : 'nav-link'
-            }
-          >
-            Admin
-          </NavLink>
+
+          {isAdmin && (
+            <NavLink
+              to="/admin"
+              className={({ isActive }) =>
+                `${styles.navLink} ${isActive ? styles.active : ''}`.trim()
+              }
+            >
+              จัดการระบบ
+            </NavLink>
+          )}
+
           <NavLink
             to="/checkout"
             className={({ isActive }) =>
-              isActive ? 'nav-link active' : 'nav-link'
+              `${styles.navLink} ${isActive ? styles.active : ''}`.trim()
             }
           >
-            Cart <span className="badge">{totalCount}</span>
+            ตะกร้า <span className={styles.cartBadge}>{totalCount}</span>
           </NavLink>
+
+          <div className={styles.userSection}>
+            {isAuthenticated && user ? (
+              <>
+                <span className={styles.userName}>{user.username}</span>
+                {isAdmin && <Badge variant="hot">ผู้ดูแล</Badge>}
+                <Button variant="secondary" size="sm" onClick={logout}>
+                  ออกจากระบบ
+                </Button>
+              </>
+            ) : (
+              <>
+                <NavLink
+                  to="/login"
+                  className={({ isActive }) =>
+                    `${styles.navLink} ${isActive ? styles.active : ''}`.trim()
+                  }
+                >
+                  เข้าสู่ระบบ
+                </NavLink>
+                <NavLink
+                  to="/register"
+                  className={({ isActive }) =>
+                    `${styles.navLink} ${isActive ? styles.active : ''}`.trim()
+                  }
+                >
+                  สมัครสมาชิก
+                </NavLink>
+              </>
+            )}
+          </div>
         </nav>
       </div>
     </header>
