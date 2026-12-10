@@ -4,9 +4,10 @@ export interface ApiErrorPayload {
   details?: unknown;
 }
 
-export interface ListFilterParams {
+export interface ConcertFilterParams {
   search?: string;
-  category?: string;
+  genre?: string;
+  hot?: boolean;
   status?: string;
 }
 

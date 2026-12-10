@@ -2,6 +2,7 @@ import { Outlet, useNavigation } from 'react-router';
 import { LoadingScreen } from '@/components/LoadingScreen';
 import { Navbar } from '@/components/Navbar';
 import { AppProvider } from '@/context/AppProvider';
+import styles from '@/styles/components/AppLayout.module.css';
 
 export function AppLayout() {
   const navigation = useNavigation();
@@ -9,9 +10,9 @@ export function AppLayout() {
 
   return (
     <AppProvider>
-      <div className="app-shell">
+      <div className={styles.shell}>
         <Navbar />
-        <main className="main-content">
+        <main className={styles.main}>
           {isLoading ? <LoadingScreen /> : <Outlet />}
         </main>
       </div>
