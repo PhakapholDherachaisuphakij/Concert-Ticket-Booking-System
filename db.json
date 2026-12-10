@@ -153,8 +153,8 @@
   ],
   "bookings": [
     {
-      "id": "b1",
-      "userId": "u2",
+      "id": "1",
+      "userId": "2",
       "concertId": "1",
       "seatCount": 2,
       "totalPrice": 7000,
@@ -162,8 +162,8 @@
       "bookedAt": "2026-02-01T12:00:00.000Z"
     },
     {
-      "id": "b2",
-      "userId": "u3",
+      "id": "2",
+      "userId": "3",
       "concertId": "2",
       "seatCount": 1,
       "totalPrice": 1800,
@@ -171,8 +171,8 @@
       "bookedAt": "2026-02-02T14:30:00.000Z"
     },
     {
-      "id": "b3",
-      "userId": "u2",
+      "id": "3",
+      "userId": "2",
       "concertId": "4",
       "seatCount": 3,
       "totalPrice": 8700,
@@ -180,8 +180,8 @@
       "bookedAt": "2026-02-03T09:15:00.000Z"
     },
     {
-      "id": "b4",
-      "userId": "u3",
+      "id": "4",
+      "userId": "3",
       "concertId": "6",
       "seatCount": 2,
       "totalPrice": 9000,
@@ -189,8 +189,8 @@
       "bookedAt": "2026-02-04T16:45:00.000Z"
     },
     {
-      "id": "b5",
-      "userId": "u2",
+      "id": "5",
+      "userId": "2",
       "concertId": "3",
       "seatCount": 1,
       "totalPrice": 2400,
@@ -198,8 +198,8 @@
       "bookedAt": "2026-02-05T11:20:00.000Z"
     },
     {
-      "id": "b6",
-      "userId": "u3",
+      "id": "6",
+      "userId": "3",
       "concertId": "5",
       "seatCount": 2,
       "totalPrice": 2400,
@@ -207,8 +207,8 @@
       "bookedAt": "2026-02-06T18:00:00.000Z"
     },
     {
-      "id": "b7",
-      "userId": "u2",
+      "id": "7",
+      "userId": "2",
       "concertId": "7",
       "seatCount": 2,
       "totalPrice": 3200,
@@ -216,8 +216,8 @@
       "bookedAt": "2026-02-07T13:10:00.000Z"
     },
     {
-      "id": "b8",
-      "userId": "u3",
+      "id": "8",
+      "userId": "3",
       "concertId": "8",
       "seatCount": 4,
       "totalPrice": 8800,
@@ -225,8 +225,8 @@
       "bookedAt": "2026-02-08T19:05:00.000Z"
     },
     {
-      "id": "b9",
-      "userId": "u2",
+      "id": "9",
+      "userId": "2",
       "concertId": "10",
       "seatCount": 1,
       "totalPrice": 3100,
@@ -234,8 +234,8 @@
       "bookedAt": "2026-02-09T10:50:00.000Z"
     },
     {
-      "id": "b10",
-      "userId": "u3",
+      "id": "10",
+      "userId": "3",
       "concertId": "1",
       "seatCount": 1,
       "totalPrice": 3500,
@@ -245,21 +245,21 @@
   ],
   "users": [
     {
-      "id": "u1",
+      "id": "1",
       "username": "admin",
       "password": "1234",
       "role": "admin",
       "createdAt": "2026-01-01T00:00:00.000Z"
     },
     {
-      "id": "u2",
+      "id": "2",
       "username": "pk",
       "password": "1234",
       "role": "user",
       "createdAt": "2026-01-02T00:00:00.000Z"
     },
     {
-      "id": "u3",
+      "id": "3",
       "username": "mix",
       "password": "1234",
       "role": "user",
