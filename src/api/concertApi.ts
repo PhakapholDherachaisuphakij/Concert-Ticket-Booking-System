@@ -1,4 +1,4 @@
-import { apiRequest } from '@/api/client';
+import { apiRequest, getNextNumericId } from '@/api/client';
 import type { ConcertFilterParams } from '@/types/api.type';
 import type { Concert, CreateConcertInput, UpdateConcertInput } from '@/types/concert.type';
 
@@ -44,7 +44,9 @@ export const concertApi = {
   },
 
   async create(input: CreateConcertInput): Promise<Concert> {
-    const payload: Omit<Concert, 'id'> = {
+    const existing = await apiRequest<Concert[]>(CONCERTS_ENDPOINT, { method: 'GET' });
+    const payload: Concert = {
+      id: getNextNumericId(existing),
       ...input,
       createdAt: new Date().toISOString(),
     };

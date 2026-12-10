@@ -1,4 +1,4 @@
-import { ApiError, apiRequest } from '@/api/client';
+import { ApiError, apiRequest, getNextNumericId } from '@/api/client';
 import type { LoginInput, PublicUser, RegisterInput, User } from '@/types/user.type';
 
 const USERS_ENDPOINT = '/users';
@@ -32,12 +32,9 @@ export const authApi = {
 
   async register({ username, password }: RegisterInput): Promise<PublicUser> {
     const trimmedUsername = username.trim();
-    const existing = await apiRequest<User[]>(USERS_ENDPOINT, {
-      method: 'GET',
-      params: { username: trimmedUsername },
-    });
+    const allUsers = await apiRequest<User[]>(USERS_ENDPOINT, { method: 'GET' });
 
-    if (existing.some((user) => user.username.toLowerCase() === trimmedUsername.toLowerCase())) {
+    if (allUsers.some((user) => user.username.toLowerCase() === trimmedUsername.toLowerCase())) {
       throw new ApiError({
         message: 'ชื่อผู้ใช้นี้ถูกใช้งานแล้ว',
         status: 409,
@@ -45,7 +42,8 @@ export const authApi = {
     }
 
     // Registration always assigns the standard "user" role (never "admin").
-    const newUserPayload: Omit<User, 'id'> = {
+    const newUserPayload: User = {
+      id: getNextNumericId(allUsers),
       username: trimmedUsername,
       password,
       role: 'user',
