@@ -13,6 +13,7 @@ import type {
 
 export interface ConcertsLoaderData {
   concerts: Concert[];
+  hotConcerts: Concert[];
   filters: ConcertFilterParams;
 }
 
@@ -38,8 +39,16 @@ export async function concertsLoader({
     hot: url.searchParams.get('hot') === 'true',
   };
 
-  const concerts = await concertApi.list(filters, request.signal);
-  return { concerts, filters };
+  const [concerts, allHotConcerts] = await Promise.all([
+    concertApi.list(filters, request.signal),
+    concertApi.list({ hot: true }, request.signal),
+  ]);
+
+  const hotConcerts = allHotConcerts.filter(
+    (concert) => concert.isHot && Boolean(concert.imageUrl)
+  );
+
+  return { concerts, hotConcerts, filters };
 }
 
 export async function adminConcertsLoader({
@@ -73,6 +82,15 @@ export async function concertFormLoader({
   return { concert };
 }
 
+function isValidHttpUrl(value: string): boolean {
+  try {
+    const parsedUrl = new URL(value);
+    return parsedUrl.protocol === 'http:' || parsedUrl.protocol === 'https:';
+  } catch {
+    return false;
+  }
+}
+
 function parseConcertFormData(formData: FormData): {
   data?: CreateConcertInput;
   error?: string;
@@ -82,6 +100,7 @@ function parseConcertFormData(formData: FormData): {
   const venue = String(formData.get('venue') ?? '').trim();
   const date = String(formData.get('date') ?? '').trim();
   const genre = String(formData.get('genre') ?? '').trim();
+  const imageUrl = String(formData.get('imageUrl') ?? '').trim();
   const description = String(formData.get('description') ?? '').trim();
   const price = Number(formData.get('price'));
   const availableSeats = Number(formData.get('availableSeats'));
@@ -89,8 +108,11 @@ function parseConcertFormData(formData: FormData): {
   const isHot = formData.get('isHot') === 'true';
   const status = String(formData.get('status') ?? 'active') as ConcertStatus;
 
-  if (!title || !artist || !venue || !date || !genre) {
+  if (!title || !artist || !venue || !date || !genre || !imageUrl) {
     return { error: 'กรุณากรอกข้อมูลคอนเสิร์ตที่จำเป็นให้ครบถ้วน' };
+  }
+  if (!isValidHttpUrl(imageUrl)) {
+    return { error: 'ลิงก์รูปภาพไม่ถูกต้อง (ต้องขึ้นต้นด้วย http:// หรือ https://)' };
   }
   if (Number.isNaN(price) || price < 0) {
     return { error: 'ราคาบัตรต้องเป็นตัวเลขที่ไม่ติดลบ' };
@@ -124,6 +146,7 @@ function parseConcertFormData(formData: FormData): {
       totalSeats,
       isHot,
       status,
+      imageUrl,
       description,
     },
   };

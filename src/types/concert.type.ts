@@ -14,6 +14,7 @@ export interface Concert {
   totalSeats: number;
   isHot: boolean;
   status: ConcertStatus;
+  imageUrl: string;
   description: string;
   createdAt: string;
 }

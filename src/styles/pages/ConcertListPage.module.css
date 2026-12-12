@@ -1,3 +1,149 @@
+/* --- Recommend Event Image-Only Card Slider --- */
+.recommendSection {
+  margin-bottom: 2rem;
+}
+
+.recommendHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.recommendTitle {
+  margin: 0;
+}
+
+.sliderWrapper {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.navButton {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid #cbd5e1;
+  background: rgba(255, 255, 255, 0.95);
+  color: #1e293b;
+  font-size: 1.45rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.14);
+  transition: background-color 0.15s ease, transform 0.15s ease;
+}
+
+.navButton:hover {
+  background: #ffffff;
+  transform: translateY(-50%) scale(1.06);
+}
+
+.navLeft {
+  left: -14px;
+}
+
+.navRight {
+  right: -14px;
+}
+
+.sliderViewport {
+  overflow: hidden;
+  width: 100%;
+  padding: 0.25rem 0;
+}
+
+.sliderTrack {
+  display: flex;
+  gap: 0.75rem;
+  transition: transform 0.45s cubic-bezier(0.25, 0.8, 0.25, 1);
+  width: 100%;
+}
+
+.recommendCardItem {
+  flex: 0 0 calc((100% - 2.25rem) / 4);
+  min-width: 0;
+  display: block;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.recommendCardItem:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14);
+}
+
+@media (max-width: 900px) {
+  .recommendCardItem {
+    flex: 0 0 calc((100% - 0.75rem) / 2);
+  }
+}
+
+@media (max-width: 560px) {
+  .recommendCardItem {
+    flex: 0 0 100%;
+  }
+
+  .navLeft {
+    left: 6px;
+  }
+
+  .navRight {
+    right: 6px;
+  }
+}
+
+.recommendImage {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.25s ease;
+}
+
+.recommendCardItem:hover .recommendImage {
+  transform: scale(1.03);
+}
+
+.dotsContainer {
+  margin-top: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border-radius: 50%;
+  border: none;
+  background: #cbd5e1;
+  cursor: pointer;
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.dot:hover {
+  background: #94a3b8;
+}
+
+.dotActive {
+  width: 22px;
+  border-radius: 999px;
+  background: #0f172a;
+}
+
+/* --- Main Concert List --- */
 .header {
   display: flex;
   align-items: center;
@@ -9,6 +155,7 @@
 .muted {
   color: #64748b;
   margin: 0.25rem 0 0;
+  font-size: 0.85rem;
 }
 
 .filterBar {
@@ -44,61 +191,95 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
 }
 
-.cardHeader {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
-.badgeGroup {
-  display: flex;
-  align-items: center;
-  gap: 0.35rem;
+@media (max-width: 560px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.imageWrapper {
+  display: block;
+  margin: -1rem -1rem 0.5rem -1rem;
+  width: calc(100% + 2rem);
+  overflow: hidden;
+  border-radius: 12px 12px 0 0;
+}
+
+.cardImage {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.2s ease;
+}
+
+.imageWrapper:hover .cardImage {
+  transform: scale(1.03);
 }
 
 .title {
   margin: 0;
-  font-size: 1.15rem;
+  font-size: 0.98rem;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .meta {
-  font-size: 0.875rem;
+  font-size: 0.8rem;
   color: #475569;
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
+  gap: 0.15rem;
+  margin-top: 0.25rem;
+}
+
+.meta span {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .cardFooter {
   margin-top: auto;
-  padding-top: 0.5rem;
+  padding-top: 0.6rem;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-}
-
-.actions {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
+  gap: 0.4rem;
+  width: 100%;
 }
 
 .detailsLink {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0.3rem 0.65rem;
-  border-radius: 8px;
+  flex: 1;
+  padding: 0.3rem 0.45rem;
+  border-radius: 6px;
   border: 1px solid #cbd5e1;
   background: #ffffff;
-  font-size: 0.825rem;
+  font-size: 0.78rem;
   font-weight: 500;
+  white-space: nowrap;
+}
+
+.cartButton {
+  flex: 1;
+  justify-content: center;
+  padding-left: 0.45rem;
+  padding-right: 0.45rem;
+  font-size: 0.78rem;
   white-space: nowrap;
 }
 
