@@ -1,4 +1,3 @@
-import { useRef } from 'react';
 import { Link, useLoaderData } from 'react-router';
 import { Badge } from '@/components/Badge';
 import { Button } from '@/components/Button';
@@ -12,17 +11,11 @@ export function ConcertDetailPage() {
   const { concert } = useLoaderData<ConcertDetailLoaderData>();
   const { isAdmin } = useAuth();
   const { dispatch } = useCart();
-  const detailsRef = useRef<HTMLDivElement>(null);
 
   const isAvailable = concert.availableSeats > 0 && concert.status === 'active';
 
-  const scrollToDetails = () => {
-    detailsRef.current?.scrollIntoView({ behavior: 'smooth' });
-  };
-
   return (
     <section>
-      {/* ส่วนบน: Zipevent Hero Banner */}
       <div className={styles.heroSection}>
         <div
           className={styles.heroBackdrop}
@@ -33,11 +26,10 @@ export function ConcertDetailPage() {
 
         <div className={styles.heroContent}>
           <Link to="/" className={styles.backLink}>
-            &larr; กลับไปหน้ารายการคอนเสิร์ต
+            &larr; Back to Concerts
           </Link>
 
           <div className={styles.heroRow}>
-            {/* ฝั่งซ้าย: รูปโปสเตอร์ */}
             <div className={styles.posterCol}>
               <div className={styles.posterWrapper}>
                 <img
@@ -48,16 +40,15 @@ export function ConcertDetailPage() {
               </div>
             </div>
 
-            {/* ฝั่งขวา: Blur Card ข้อมูลหลัก */}
             <div className={styles.blurCard}>
               <div>
                 <div className={styles.header}>
                   <div className={styles.badges}>
                     <Badge>{concert.genre}</Badge>
-                    {concert.isHot && <Badge variant="hot">ยอดนิยม</Badge>}
+                    {concert.isHot && <Badge variant="hot">HOT</Badge>}
                   </div>
                   <Badge variant={concert.status === 'active' ? 'success' : 'muted'}>
-                    {concert.status === 'active' ? 'เปิดขาย' : 'ปิดขาย'}
+                    {concert.status}
                   </Badge>
                 </div>
 
@@ -65,23 +56,23 @@ export function ConcertDetailPage() {
 
                 <dl className={styles.metaGrid}>
                   <div>
-                    <dt>ศิลปิน</dt>
+                    <dt>Artist</dt>
                     <dd>{concert.artist}</dd>
                   </div>
                   <div>
-                    <dt>สถานที่จัดงาน</dt>
+                    <dt>Venue</dt>
                     <dd>{concert.venue}</dd>
                   </div>
                   <div>
-                    <dt>วันที่แสดง</dt>
+                    <dt>Date</dt>
                     <dd>{formatDate(concert.date)}</dd>
                   </div>
                   <div>
-                    <dt>ราคาบัตร</dt>
+                    <dt>Ticket Price</dt>
                     <dd>{formatCurrency(concert.price)}</dd>
                   </div>
                   <div>
-                    <dt>ที่นั่งคงเหลือ</dt>
+                    <dt>Available Seats</dt>
                     <dd>
                       {concert.availableSeats} / {concert.totalSeats}
                     </dd>
@@ -97,23 +88,19 @@ export function ConcertDetailPage() {
                     dispatch({ type: 'ADD_TO_CART', payload: { concert, quantity: 1 } })
                   }
                 >
-                  {concert.availableSeats > 0 ? 'เพิ่มบัตรลงตะกร้า' : 'บัตรหมด'}
+                  {concert.availableSeats > 0 ? 'Add Ticket to Cart' : 'Sold Out'}
                 </Button>
 
-                <button
-                  type="button"
-                  onClick={scrollToDetails}
-                  className={styles.viewDetailsBtn}
-                >
-                  ดูรายละเอียด &darr;
-                </button>
+                <a href="#concert-details" className={styles.viewDetailsBtn}>
+                  View Details &darr;
+                </a>
 
                 {isAdmin && (
                   <Link
                     to={`/admin/concerts/${concert.id}/edit`}
                     className={styles.editLink}
                   >
-                    แก้ไขคอนเสิร์ต
+                    Edit Concert
                   </Link>
                 )}
               </div>
@@ -122,12 +109,11 @@ export function ConcertDetailPage() {
         </div>
       </div>
 
-      {/* ส่วนล่าง: ใช้ <Card> เดิมสำหรับรายละเอียดงาน */}
-      <div ref={detailsRef}>
+      <div id="concert-details">
         <Card>
-          <h2>รายละเอียดเพิ่มเติม</h2>
+          <h2>Concert Details</h2>
           <p className={styles.muted}>
-            {concert.description || 'ไม่มีรายละเอียดเพิ่มเติม'}
+            {concert.description || 'No additional description provided.'}
           </p>
         </Card>
       </div>

@@ -63,7 +63,7 @@ export async function concertDetailLoader({
   request,
 }: LoaderFunctionArgs): Promise<ConcertDetailLoaderData> {
   if (!params.id) {
-    throw new Response('ไม่พบรหัสคอนเสิร์ต', { status: 400 });
+    throw new Response('Concert ID is required', { status: 400 });
   }
 
   const concert = await concertApi.getById(params.id, request.signal);
@@ -109,29 +109,29 @@ function parseConcertFormData(formData: FormData): {
   const status = String(formData.get('status') ?? 'active') as ConcertStatus;
 
   if (!title || !artist || !venue || !date || !genre || !imageUrl) {
-    return { error: 'กรุณากรอกข้อมูลคอนเสิร์ตที่จำเป็นให้ครบถ้วน' };
+    return { error: 'Please fill in all required concert fields.' };
   }
   if (!isValidHttpUrl(imageUrl)) {
-    return { error: 'ลิงก์รูปภาพไม่ถูกต้อง (ต้องขึ้นต้นด้วย http:// หรือ https://)' };
+    return { error: 'Image URL must start with http:// or https://.' };
   }
   if (Number.isNaN(price) || price < 0) {
-    return { error: 'ราคาบัตรต้องเป็นตัวเลขที่ไม่ติดลบ' };
+    return { error: 'Price must be a non-negative number.' };
   }
   if (
     Number.isNaN(availableSeats) ||
     availableSeats < 0 ||
     !Number.isInteger(availableSeats)
   ) {
-    return { error: 'จำนวนที่นั่งคงเหลือต้องเป็นจำนวนเต็มที่ไม่ติดลบ' };
+    return { error: 'Available seats must be a non-negative integer.' };
   }
   if (Number.isNaN(totalSeats) || totalSeats <= 0 || !Number.isInteger(totalSeats)) {
-    return { error: 'จำนวนที่นั่งทั้งหมดต้องเป็นจำนวนเต็มมากกว่า 0' };
+    return { error: 'Total seats must be a positive integer.' };
   }
   if (availableSeats > totalSeats) {
-    return { error: 'จำนวนที่นั่งคงเหลือต้องไม่เกินจำนวนที่นั่งทั้งหมด' };
+    return { error: 'Available seats cannot exceed total seats.' };
   }
   if (status !== 'active' && status !== 'inactive') {
-    return { error: 'สถานะคอนเสิร์ตไม่ถูกต้อง' };
+    return { error: 'Invalid concert status.' };
   }
 
   return {
@@ -160,7 +160,7 @@ export async function concertFormAction({
   const parsed = parseConcertFormData(formData);
 
   if (parsed.error || !parsed.data) {
-    return { error: parsed.error ?? 'ข้อมูลแบบฟอร์มไม่ถูกต้อง' };
+    return { error: parsed.error ?? 'Invalid concert submission.' };
   }
 
   if (params.id) {

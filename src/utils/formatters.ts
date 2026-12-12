@@ -1,7 +1,7 @@
 /**
  * Format a numeric amount as localized currency (defaults to THB).
  */
-export function formatCurrency(amount: number, currency = 'THB', locale = 'th-TH'): string {
+export function formatCurrency(amount: number, currency = 'THB', locale = 'en-US'): string {
   return new Intl.NumberFormat(locale, {
     style: 'currency',
     currency,
@@ -12,7 +12,7 @@ export function formatCurrency(amount: number, currency = 'THB', locale = 'th-TH
 /**
  * Format an ISO date string into a readable short date.
  */
-export function formatDate(isoString: string, locale = 'th-TH'): string {
+export function formatDate(isoString: string, locale = 'en-US'): string {
   const date = new Date(isoString);
   if (Number.isNaN(date.getTime())) {
     return '-';

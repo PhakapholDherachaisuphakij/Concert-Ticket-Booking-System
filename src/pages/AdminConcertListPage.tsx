@@ -18,16 +18,16 @@ export function AdminConcertListPage() {
   if (!isAdmin) {
     return (
       <Card className={styles.restricted}>
-        <h1>เฉพาะผู้ดูแลระบบเท่านั้น</h1>
+        <h1>Admin Access Required</h1>
         <p className={styles.muted}>
-          หน้านี้สำหรับบัญชีผู้ดูแลระบบ (Admin) เพื่อจัดการข้อมูลคอนเสิร์ตเท่านั้น
+          Only administrator accounts can access concert management.
         </p>
         <div className={styles.actions} style={{ justifyContent: 'center' }}>
           <Link to="/login" className={styles.newLink}>
-            เข้าสู่ระบบด้วยบัญชี Admin
+            Login as Admin
           </Link>
           <Link to="/" className={styles.editLink}>
-            กลับไปหน้าคอนเสิร์ต
+            Back to Concerts
           </Link>
         </div>
       </Card>
@@ -49,31 +49,31 @@ export function AdminConcertListPage() {
     <section>
       <div className={styles.header}>
         <div>
-          <h1>จัดการคอนเสิร์ต (Admin)</h1>
-          <p className={styles.muted}>เพิ่ม แก้ไข ตั้งค่ายอดนิยม (Hot) และลบคอนเสิร์ต</p>
+          <h1>Admin Concert Management</h1>
+          <p className={styles.muted}>Create, update, mark hot, and remove concerts.</p>
         </div>
         <Link to="/admin/concerts/new" className={styles.newLink}>
-          + เพิ่มคอนเสิร์ตใหม่
+          + New Concert
         </Link>
       </div>
 
       {concerts.length === 0 ? (
         <div className={styles.emptyState}>
-          <p>ยังไม่มีข้อมูลคอนเสิร์ต กดเพิ่มคอนเสิร์ตใหม่เพื่อเริ่มต้น</p>
+          <p>No concerts found. Create your first concert to get started.</p>
         </div>
       ) : (
         <div className={styles.tableWrapper}>
           <table className={styles.table}>
             <thead>
               <tr>
-                <th>ชื่อคอนเสิร์ต</th>
-                <th>ศิลปิน</th>
-                <th>วันที่แสดง</th>
-                <th>ราคาบัตร</th>
-                <th>ที่นั่ง</th>
-                <th>ยอดนิยม</th>
-                <th>สถานะ</th>
-                <th>จัดการ</th>
+                <th>Title</th>
+                <th>Artist</th>
+                <th>Date</th>
+                <th>Price</th>
+                <th>Seats</th>
+                <th>Hot</th>
+                <th>Status</th>
+                <th>Actions</th>
               </tr>
             </thead>
             <tbody>
@@ -88,10 +88,10 @@ export function AdminConcertListPage() {
                   <td>
                     {concert.availableSeats}/{concert.totalSeats}
                   </td>
-                  <td>{concert.isHot ? <Badge variant="hot">ยอดนิยม</Badge> : '-'}</td>
+                  <td>{concert.isHot ? <Badge variant="hot">HOT</Badge> : '-'}</td>
                   <td>
                     <Badge variant={concert.status === 'active' ? 'success' : 'muted'}>
-                      {concert.status === 'active' ? 'เปิดขาย' : 'ปิดขาย'}
+                      {concert.status}
                     </Badge>
                   </td>
                   <td>
@@ -100,14 +100,14 @@ export function AdminConcertListPage() {
                         to={`/admin/concerts/${concert.id}/edit`}
                         className={styles.editLink}
                       >
-                        แก้ไข
+                        Edit
                       </Link>
                       <Button
                         variant="danger"
                         size="sm"
                         onClick={() => setConcertToDelete(concert)}
                       >
-                        ลบ
+                        Delete
                       </Button>
                     </div>
                   </td>
@@ -120,22 +120,22 @@ export function AdminConcertListPage() {
 
       <Modal
         isOpen={Boolean(concertToDelete)}
-        title="ยืนยันการลบคอนเสิร์ต"
+        title="Confirm Delete"
         onClose={() => setConcertToDelete(null)}
         footer={
           <>
             <Button variant="secondary" onClick={() => setConcertToDelete(null)}>
-              ยกเลิก
+              Cancel
             </Button>
             <Button variant="danger" onClick={handleConfirmDelete}>
-              ยืนยันการลบ
+              Delete Concert
             </Button>
           </>
         }
       >
         <p>
-          คุณต้องการลบคอนเสิร์ต{' '}
-          <strong>{concertToDelete?.title}</strong> ใช่หรือไม่? การดำเนินการนี้ไม่สามารถย้อนกลับได้
+          Are you sure you want to delete{' '}
+          <strong>{concertToDelete?.title}</strong>? This action cannot be undone.
         </p>
       </Modal>
     </section>

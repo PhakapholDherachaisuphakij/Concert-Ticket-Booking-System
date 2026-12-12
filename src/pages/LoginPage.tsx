@@ -26,10 +26,10 @@ export function LoginPage() {
   const validate = (): LoginErrors => {
     const nextErrors: LoginErrors = {};
     if (!username.trim()) {
-      nextErrors.username = 'กรุณากรอกชื่อผู้ใช้';
+      nextErrors.username = 'Username is required.';
     }
     if (!password) {
-      nextErrors.password = 'กรุณากรอกรหัสผ่าน';
+      nextErrors.password = 'Password is required.';
     }
     return nextErrors;
   };
@@ -53,7 +53,7 @@ export function LoginPage() {
       if (error instanceof ApiError) {
         setSubmitError(error.message);
       } else {
-        setSubmitError('ไม่สามารถเข้าสู่ระบบได้ กรุณาลองใหม่อีกครั้ง');
+        setSubmitError('Unable to login. Please try again.');
       }
     } finally {
       setIsSubmitting(false);
@@ -63,8 +63,8 @@ export function LoginPage() {
   return (
     <section className={styles.wrapper}>
       <Card>
-        <h1>เข้าสู่ระบบ</h1>
-        <p className={styles.subtitle}>เข้าสู่ระบบเพื่อจองบัตรหรือจัดการคอนเสิร์ต</p>
+        <h1>Login</h1>
+        <p className={styles.subtitle}>Sign in to book tickets or manage concerts.</p>
 
         {submitError && (
           <div className={styles.alertError} role="alert">
@@ -73,41 +73,41 @@ export function LoginPage() {
         )}
 
         <form className={styles.form} onSubmit={handleSubmit} noValidate>
-          <FormField label="ชื่อผู้ใช้" required error={errors.username}>
+          <FormField label="Username" required error={errors.username}>
             <input
               type="text"
               value={username}
               onChange={(event) => setUsername(event.target.value)}
-              placeholder="กรอกชื่อผู้ใช้"
+              placeholder="Enter username"
               autoComplete="username"
             />
           </FormField>
 
-          <FormField label="รหัสผ่าน" required error={errors.password}>
+          <FormField label="Password" required error={errors.password}>
             <input
               type="password"
               value={password}
               onChange={(event) => setPassword(event.target.value)}
-              placeholder="กรอกรหัสผ่าน"
+              placeholder="Enter password"
               autoComplete="current-password"
             />
           </FormField>
 
           <Button type="submit" disabled={isSubmitting}>
-            {isSubmitting ? 'กำลังเข้าสู่ระบบ...' : 'เข้าสู่ระบบ'}
+            {isSubmitting ? 'Signing in...' : 'Login'}
           </Button>
         </form>
 
         <div className={styles.hintBox}>
-          <strong>บัญชีทดลองใช้งาน:</strong>
-          <div>ผู้ดูแลระบบ: <code>admin</code> / <code>1234</code></div>
-          <div>ผู้ใช้ทั่วไป: <code>pk</code> / <code>1234</code> หรือ <code>mix</code> / <code>1234</code></div>
+          <strong>Demo Accounts:</strong>
+          <div>Admin: <code>admin</code> / <code>1234</code></div>
+          <div>User: <code>pk</code> / <code>1234</code> or <code>mix</code> / <code>1234</code></div>
         </div>
 
         <p className={styles.footerText}>
-          ยังไม่มีบัญชีใช่ไหม?{' '}
+          Don&apos;t have an account?{' '}
           <Link to="/register" className={styles.footerLink}>
-            สมัครสมาชิก
+            Register
           </Link>
         </p>
       </Card>

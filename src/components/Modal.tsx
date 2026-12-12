@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from 'react';
+import { useEffect, type ReactNode } from 'react';
 import styles from '@/styles/components/Modal.module.css';
 
 export interface ModalProps {
@@ -10,14 +10,10 @@ export interface ModalProps {
 }
 
 export function Modal({ isOpen, title, onClose, children, footer }: ModalProps) {
-  const closeButtonRef = useRef<HTMLButtonElement>(null);
-
   useEffect(() => {
     if (!isOpen) {
       return;
     }
-
-    closeButtonRef.current?.focus();
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -47,11 +43,10 @@ export function Modal({ isOpen, title, onClose, children, footer }: ModalProps) 
             {title}
           </h2>
           <button
-            ref={closeButtonRef}
             type="button"
             className={styles.closeButton}
             onClick={onClose}
-            aria-label="ปิดหน้าต่าง"
+            aria-label="Close modal"
           >
             &times;
           </button>

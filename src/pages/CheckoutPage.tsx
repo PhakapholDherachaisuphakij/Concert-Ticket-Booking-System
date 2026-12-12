@@ -10,10 +10,10 @@ export function CheckoutPage() {
   if (cart.length === 0) {
     return (
       <section className={styles.emptyState}>
-        <h1>ตะกร้าของคุณยังว่างอยู่</h1>
-        <p className={styles.muted}>เลือกบัตรคอนเสิร์ตจากหน้าหลักเพื่อตรวจสอบรายการที่นี่</p>
+        <h1>Your Cart is Empty</h1>
+        <p className={styles.muted}>Add concert tickets from the catalog to review them here.</p>
         <Link to="/" className={styles.browseLink}>
-          เลือกดูคอนเสิร์ต
+          Browse Concerts
         </Link>
       </section>
     );
@@ -23,11 +23,11 @@ export function CheckoutPage() {
     <section>
       <div className={styles.header}>
         <div>
-          <h1>สรุปรายการสั่งซื้อ</h1>
-          <p className={styles.muted}>ตรวจสอบจำนวนบัตรหรือล้างรายการในตะกร้า</p>
+          <h1>Checkout Summary</h1>
+          <p className={styles.muted}>Review ticket quantities or clear your cart.</p>
         </div>
         <Button variant="secondary" onClick={() => dispatch({ type: 'CLEAR_CART' })}>
-          ล้างตะกร้า
+          Clear Cart
         </Button>
       </div>
 
@@ -35,10 +35,10 @@ export function CheckoutPage() {
         <table className={styles.table}>
           <thead>
             <tr>
-              <th>คอนเสิร์ต</th>
-              <th>ราคาต่อใบ</th>
-              <th>จำนวนบัตร</th>
-              <th>ราคารวม</th>
+              <th>Concert</th>
+              <th>Unit Price</th>
+              <th>Tickets</th>
+              <th>Subtotal</th>
               <th />
             </tr>
           </thead>
@@ -91,7 +91,7 @@ export function CheckoutPage() {
                       })
                     }
                   >
-                    ลบ
+                    Remove
                   </Button>
                 </td>
               </tr>
@@ -101,8 +101,8 @@ export function CheckoutPage() {
       </div>
 
       <div className={styles.footer}>
-        <strong>ยอดรวมทั้งหมด: {formatCurrency(totalAmount)}</strong>
-        <Button onClick={() => dispatch({ type: 'CLEAR_CART' })}>ยืนยันคำสั่งซื้อ</Button>
+        <strong>Total: {formatCurrency(totalAmount)}</strong>
+        <Button onClick={() => dispatch({ type: 'CLEAR_CART' })}>Confirm Order</Button>
       </div>
     </section>
   );

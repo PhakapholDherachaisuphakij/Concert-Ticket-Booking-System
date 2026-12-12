@@ -4,7 +4,7 @@ export interface LoadingScreenProps {
   message?: string;
 }
 
-export function LoadingScreen({ message = 'กำลังโหลดข้อมูล...' }: LoadingScreenProps) {
+export function LoadingScreen({ message = 'Loading...' }: LoadingScreenProps) {
   return (
     <div className={styles.container} role="status" aria-live="polite">
       <div className={styles.spinner} aria-hidden="true" />

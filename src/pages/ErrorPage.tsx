@@ -5,17 +5,17 @@ import styles from '@/styles/pages/StatePage.module.css';
 export function ErrorPage() {
   const error = useRouteError();
 
-  let title = 'เกิดข้อผิดพลาด';
-  let message = 'ไม่สามารถโหลดข้อมูลหน้านี้ได้ กรุณาลองใหม่อีกครั้ง';
+  let title = 'Something went wrong';
+  let message = 'An unexpected error occurred while loading this page.';
 
   if (isRouteErrorResponse(error)) {
-    title = `ข้อผิดพลาด ${error.status}`;
+    title = `Error ${error.status}`;
     message =
       typeof error.data === 'string' && error.data
         ? error.data
-        : 'ไม่สามารถดำเนินการตามคำขอได้';
+        : 'Unable to complete your request.';
   } else if (error instanceof ApiError) {
-    title = `ข้อผิดพลาดจากเซิร์ฟเวอร์ (${error.status})`;
+    title = `API Error (${error.status})`;
     message = error.message;
   } else if (error instanceof Error) {
     message = error.message;
@@ -26,7 +26,7 @@ export function ErrorPage() {
       <h1>{title}</h1>
       <p className={styles.muted}>{message}</p>
       <Link to="/" className={styles.linkBtn}>
-        กลับไปหน้าคอนเสิร์ต
+        Back to Concerts
       </Link>
     </section>
   );

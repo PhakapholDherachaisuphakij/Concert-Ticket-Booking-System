@@ -77,10 +77,10 @@ export function ConcertFormPage() {
   if (!isAdmin) {
     return (
       <Card>
-        <h1>เฉพาะผู้ดูแลระบบเท่านั้น</h1>
-        <p>เฉพาะบัญชีผู้ดูแลระบบ (Admin) เท่านั้นที่สามารถเพิ่มหรือแก้ไขคอนเสิร์ตได้</p>
+        <h1>Admin Access Required</h1>
+        <p>Only administrators can create or edit concerts.</p>
         <Link to="/" className={styles.backLink}>
-          &larr; กลับไปหน้าคอนเสิร์ต
+          &larr; Back to Concerts
         </Link>
       </Card>
     );
@@ -89,37 +89,37 @@ export function ConcertFormPage() {
   const validate = (): FormErrors => {
     const nextErrors: FormErrors = {};
     if (!title.trim()) {
-      nextErrors.title = 'กรุณากรอกชื่อคอนเสิร์ต';
+      nextErrors.title = 'Concert title is required.';
     }
     if (!artist.trim()) {
-      nextErrors.artist = 'กรุณากรอกชื่อศิลปิน';
+      nextErrors.artist = 'Artist name is required.';
     }
     if (!venue.trim()) {
-      nextErrors.venue = 'กรุณากรอกสถานที่จัดงาน';
+      nextErrors.venue = 'Venue is required.';
     }
     if (!date) {
-      nextErrors.date = 'กรุณาเลือกวันที่แสดง';
+      nextErrors.date = 'Concert date is required.';
     }
     if (!imageUrl.trim()) {
-      nextErrors.imageUrl = 'กรุณากรอกลิงก์รูปภาพคอนเสิร์ต';
+      nextErrors.imageUrl = 'Image URL is required.';
     } else if (!isValidHttpUrl(imageUrl.trim())) {
-      nextErrors.imageUrl = 'ลิงก์รูปภาพไม่ถูกต้อง (ต้องขึ้นต้นด้วย http:// หรือ https://)';
+      nextErrors.imageUrl = 'Image URL must start with http:// or https://.';
     }
 
     const numPrice = Number(price);
     if (Number.isNaN(numPrice) || numPrice < 0) {
-      nextErrors.price = 'ราคาบัตรต้องเป็น 0 หรือมากกว่า';
+      nextErrors.price = 'Price must be 0 or greater.';
     }
 
     const numAvail = Number(availableSeats);
     const numTotal = Number(totalSeats);
     if (Number.isNaN(numTotal) || numTotal <= 0 || !Number.isInteger(numTotal)) {
-      nextErrors.totalSeats = 'จำนวนที่นั่งทั้งหมดต้องเป็นจำนวนเต็มมากกว่า 0';
+      nextErrors.totalSeats = 'Total seats must be a positive integer.';
     }
     if (Number.isNaN(numAvail) || numAvail < 0 || !Number.isInteger(numAvail)) {
-      nextErrors.availableSeats = 'จำนวนที่นั่งคงเหลือต้องเป็นจำนวนเต็มที่ไม่ติดลบ';
+      nextErrors.availableSeats = 'Available seats must be a non-negative integer.';
     } else if (numAvail > numTotal) {
-      nextErrors.availableSeats = 'จำนวนที่นั่งคงเหลือต้องไม่เกินจำนวนที่นั่งทั้งหมด';
+      nextErrors.availableSeats = 'Available seats cannot exceed total seats.';
     }
 
     return nextErrors;
@@ -141,7 +141,7 @@ export function ConcertFormPage() {
         date,
         genre,
         status,
-        imageUrl,
+        imageUrl: imageUrl.trim(),
         price,
         availableSeats,
         totalSeats,
@@ -155,10 +155,10 @@ export function ConcertFormPage() {
   return (
     <section className={styles.formWrapper}>
       <Link to="/admin" className={styles.backLink}>
-        &larr; กลับไปหน้าจัดการระบบ
+        &larr; Back to Admin
       </Link>
 
-      <h1>{isEditMode ? 'แก้ไขคอนเสิร์ต' : 'เพิ่มคอนเสิร์ตใหม่'}</h1>
+      <h1>{isEditMode ? 'Edit Concert' : 'Create Concert'}</h1>
 
       {actionData?.error && (
         <div className={styles.alertError} role="alert">
@@ -167,17 +167,22 @@ export function ConcertFormPage() {
       )}
 
       <Card>
-        <form className={styles.form} onSubmit={handleSubmit} noValidate>
-          <FormField label="ชื่อคอนเสิร์ต" required error={errors.title}>
+        <form
+          key={concert?.id ?? 'new'}
+          className={styles.form}
+          onSubmit={handleSubmit}
+          noValidate
+        >
+          <FormField label="Concert Title" required error={errors.title}>
             <input
               type="text"
               value={title}
               onChange={(event) => setTitle(event.target.value)}
-              placeholder="เช่น Neon Echoes World Tour"
+              placeholder="e.g. Neon Echoes World Tour"
             />
           </FormField>
 
-          <FormField label="ลิงก์รูปภาพ" required error={errors.imageUrl}>
+          <FormField label="Poster Image URL" required error={errors.imageUrl}>
             <input
               type="url"
               value={imageUrl}
@@ -187,27 +192,27 @@ export function ConcertFormPage() {
           </FormField>
 
           <div className={styles.row}>
-            <FormField label="ศิลปิน" required error={errors.artist}>
+            <FormField label="Artist" required error={errors.artist}>
               <input
                 type="text"
                 value={artist}
                 onChange={(event) => setArtist(event.target.value)}
-                placeholder="เช่น The Midnight Pulse"
+                placeholder="e.g. The Midnight Pulse"
               />
             </FormField>
 
-            <FormField label="สถานที่จัดงาน" required error={errors.venue}>
+            <FormField label="Venue" required error={errors.venue}>
               <input
                 type="text"
                 value={venue}
                 onChange={(event) => setVenue(event.target.value)}
-                placeholder="เช่น อิมแพ็ค อารีน่า"
+                placeholder="e.g. Impact Arena"
               />
             </FormField>
           </div>
 
           <div className={styles.row}>
-            <FormField label="วันที่แสดง" required error={errors.date}>
+            <FormField label="Date" required error={errors.date}>
               <input
                 type="date"
                 value={date}
@@ -215,7 +220,7 @@ export function ConcertFormPage() {
               />
             </FormField>
 
-            <FormField label="แนวเพลง">
+            <FormField label="Genre">
               <select value={genre} onChange={(event) => setGenre(event.target.value)}>
                 <option value="pop">Pop</option>
                 <option value="rock">Rock</option>
@@ -228,19 +233,19 @@ export function ConcertFormPage() {
               </select>
             </FormField>
 
-            <FormField label="สถานะ">
+            <FormField label="Status">
               <select
                 value={status}
                 onChange={(event) => setStatus(event.target.value as ConcertStatus)}
               >
-                <option value="active">เปิดขาย</option>
-                <option value="inactive">ปิดขาย</option>
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
               </select>
             </FormField>
           </div>
 
           <div className={styles.row}>
-            <FormField label="ราคาบัตร (บาท)" required error={errors.price}>
+            <FormField label="Price (THB)" required error={errors.price}>
               <input
                 type="number"
                 min={0}
@@ -249,7 +254,7 @@ export function ConcertFormPage() {
               />
             </FormField>
 
-            <FormField label="ที่นั่งคงเหลือ" required error={errors.availableSeats}>
+            <FormField label="Available Seats" required error={errors.availableSeats}>
               <input
                 type="number"
                 min={0}
@@ -258,7 +263,7 @@ export function ConcertFormPage() {
               />
             </FormField>
 
-            <FormField label="ที่นั่งทั้งหมด" required error={errors.totalSeats}>
+            <FormField label="Total Seats" required error={errors.totalSeats}>
               <input
                 type="number"
                 min={1}
@@ -274,28 +279,28 @@ export function ConcertFormPage() {
               checked={isHot}
               onChange={(event) => setIsHot(event.target.checked)}
             />
-            <span>ตั้งเป็นคอนเสิร์ตยอดนิยม (Hot - แสดงบนหน้า Landing Page)</span>
+            <span>Mark as Hot Concert (featured on Landing Page)</span>
           </label>
 
-          <FormField label="รายละเอียดเพิ่มเติม">
+          <FormField label="Description">
             <textarea
               rows={4}
               value={description}
               onChange={(event) => setDescription(event.target.value)}
-              placeholder="รายละเอียดและไฮไลต์ของคอนเสิร์ต..."
+              placeholder="Concert details and highlights..."
             />
           </FormField>
 
           <div className={styles.actions}>
             <Button type="submit" disabled={isSubmitting}>
               {isSubmitting
-                ? 'กำลังบันทึก...'
+                ? 'Saving...'
                 : isEditMode
-                  ? 'บันทึกการแก้ไข'
-                  : 'สร้างคอนเสิร์ต'}
+                  ? 'Update Concert'
+                  : 'Create Concert'}
             </Button>
             <Link to="/admin" className={styles.cancelLink}>
-              ยกเลิก
+              Cancel
             </Link>
           </div>
         </form>

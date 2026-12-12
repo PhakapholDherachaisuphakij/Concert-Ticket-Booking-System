@@ -28,13 +28,13 @@ export function RegisterPage() {
   const validate = (): RegisterErrors => {
     const nextErrors: RegisterErrors = {};
     if (username.trim().length < 2) {
-      nextErrors.username = 'ชื่อผู้ใช้ต้องมีอย่างน้อย 2 ตัวอักษร';
+      nextErrors.username = 'Username must be at least 2 characters.';
     }
     if (password.length < 4) {
-      nextErrors.password = 'รหัสผ่านต้องมีอย่างน้อย 4 ตัวอักษร';
+      nextErrors.password = 'Password must be at least 4 characters.';
     }
     if (confirmPassword !== password) {
-      nextErrors.confirmPassword = 'รหัสผ่านไม่ตรงกัน';
+      nextErrors.confirmPassword = 'Passwords do not match.';
     }
     return nextErrors;
   };
@@ -58,7 +58,7 @@ export function RegisterPage() {
       if (error instanceof ApiError) {
         setSubmitError(error.message);
       } else {
-        setSubmitError('ไม่สามารถสมัครสมาชิกได้ กรุณาลองใหม่อีกครั้ง');
+        setSubmitError('Unable to register. Please try again.');
       }
     } finally {
       setIsSubmitting(false);
@@ -68,8 +68,8 @@ export function RegisterPage() {
   return (
     <section className={styles.wrapper}>
       <Card>
-        <h1>สมัครสมาชิก</h1>
-        <p className={styles.subtitle}>สร้างบัญชีผู้ใช้ทั่วไปสำหรับการจองบัตรคอนเสิร์ต</p>
+        <h1>Create Account</h1>
+        <p className={styles.subtitle}>Register a standard user account to book concert tickets.</p>
 
         {submitError && (
           <div className={styles.alertError} role="alert">
@@ -78,45 +78,45 @@ export function RegisterPage() {
         )}
 
         <form className={styles.form} onSubmit={handleSubmit} noValidate>
-          <FormField label="ชื่อผู้ใช้" required error={errors.username}>
+          <FormField label="Username" required error={errors.username}>
             <input
               type="text"
               value={username}
               onChange={(event) => setUsername(event.target.value)}
-              placeholder="ตั้งชื่อผู้ใช้"
+              placeholder="Choose a username"
               autoComplete="username"
             />
           </FormField>
 
-          <FormField label="รหัสผ่าน" required error={errors.password}>
+          <FormField label="Password" required error={errors.password}>
             <input
               type="password"
               value={password}
               onChange={(event) => setPassword(event.target.value)}
-              placeholder="อย่างน้อย 4 ตัวอักษร"
+              placeholder="At least 4 characters"
               autoComplete="new-password"
             />
           </FormField>
 
-          <FormField label="ยืนยันรหัสผ่าน" required error={errors.confirmPassword}>
+          <FormField label="Confirm Password" required error={errors.confirmPassword}>
             <input
               type="password"
               value={confirmPassword}
               onChange={(event) => setConfirmPassword(event.target.value)}
-              placeholder="กรอกรหัสผ่านอีกครั้ง"
+              placeholder="Repeat password"
               autoComplete="new-password"
             />
           </FormField>
 
           <Button type="submit" disabled={isSubmitting}>
-            {isSubmitting ? 'กำลังสร้างบัญชี...' : 'สมัครสมาชิก'}
+            {isSubmitting ? 'Creating account...' : 'Register'}
           </Button>
         </form>
 
         <p className={styles.footerText}>
-          มีบัญชีอยู่แล้ว?{' '}
+          Already have an account?{' '}
           <Link to="/login" className={styles.footerLink}>
-            เข้าสู่ระบบ
+            Login
           </Link>
         </p>
       </Card>

@@ -12,10 +12,10 @@ export function Navbar() {
     <header className={styles.navbar}>
       <div className={styles.inner}>
         <NavLink to="/" className={styles.brand}>
-          ระบบจองบัตรคอนเสิร์ต
+          Concert Ticket System
         </NavLink>
 
-        <nav className={styles.links} aria-label="เมนูหลัก">
+        <nav className={styles.links} aria-label="Primary navigation">
           <NavLink
             to="/"
             end
@@ -23,7 +23,7 @@ export function Navbar() {
               `${styles.navLink} ${isActive ? styles.active : ''}`.trim()
             }
           >
-            คอนเสิร์ต
+            Concerts
           </NavLink>
 
           {isAdmin && (
@@ -33,7 +33,7 @@ export function Navbar() {
                 `${styles.navLink} ${isActive ? styles.active : ''}`.trim()
               }
             >
-              จัดการระบบ
+              Admin
             </NavLink>
           )}
 
@@ -43,16 +43,16 @@ export function Navbar() {
               `${styles.navLink} ${isActive ? styles.active : ''}`.trim()
             }
           >
-            ตะกร้า <span className={styles.cartBadge}>{totalCount}</span>
+            Cart <span className={styles.cartBadge}>{totalCount}</span>
           </NavLink>
 
           <div className={styles.userSection}>
             {isAuthenticated && user ? (
               <>
                 <span className={styles.userName}>{user.username}</span>
-                {isAdmin && <Badge variant="hot">ผู้ดูแล</Badge>}
+                {isAdmin && <Badge variant="hot">Admin</Badge>}
                 <Button variant="secondary" size="sm" onClick={logout}>
-                  ออกจากระบบ
+                  Logout
                 </Button>
               </>
             ) : (
@@ -63,7 +63,7 @@ export function Navbar() {
                     `${styles.navLink} ${isActive ? styles.active : ''}`.trim()
                   }
                 >
-                  เข้าสู่ระบบ
+                  Login
                 </NavLink>
                 <NavLink
                   to="/register"
@@ -71,7 +71,7 @@ export function Navbar() {
                     `${styles.navLink} ${isActive ? styles.active : ''}`.trim()
                   }
                 >
-                  สมัครสมาชิก
+                  Register
                 </NavLink>
               </>
             )}

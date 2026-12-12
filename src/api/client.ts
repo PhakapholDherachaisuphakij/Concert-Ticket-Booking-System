@@ -48,7 +48,7 @@ export async function apiRequest<T>(
 
   if (!response.ok) {
     throw new ApiError({
-      message: `เกิดข้อผิดพลาดจากเซิร์ฟเวอร์ (${response.status})`,
+      message: `Request failed with status ${response.status}`,
       status: response.status,
     });
   }

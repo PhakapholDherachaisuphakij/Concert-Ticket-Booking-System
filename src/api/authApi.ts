@@ -22,7 +22,7 @@ export const authApi = {
 
     if (!matched) {
       throw new ApiError({
-        message: 'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง',
+        message: 'Invalid username or password.',
         status: 401,
       });
     }
@@ -36,7 +36,7 @@ export const authApi = {
 
     if (allUsers.some((user) => user.username.toLowerCase() === trimmedUsername.toLowerCase())) {
       throw new ApiError({
-        message: 'ชื่อผู้ใช้นี้ถูกใช้งานแล้ว',
+        message: 'Username is already taken.',
         status: 409,
       });
     }
