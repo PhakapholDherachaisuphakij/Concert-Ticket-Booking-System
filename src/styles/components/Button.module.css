@@ -3,53 +3,52 @@
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  border-radius: 8px;
+  border-radius: 6px;
   border: 1px solid transparent;
   font-weight: 500;
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
 }
 
 .btn:disabled {
-  opacity: 0.5;
+  opacity: 0.45;
   cursor: not-allowed;
 }
 
 .md {
-  padding: 0.45rem 0.9rem;
+  padding: 0.5rem 1rem;
   font-size: 0.925rem;
 }
 
 .sm {
-  padding: 0.3rem 0.65rem;
+  padding: 0.35rem 0.7rem;
   font-size: 0.825rem;
 }
 
 .primary {
-  background-color: #2563eb;
+  background-color: var(--ink);
   color: #ffffff;
 }
 
 .primary:hover:not(:disabled) {
-  background-color: #1d4ed8;
+  background-color: #292524;
 }
 
 .secondary {
-  background-color: #ffffff;
-  border-color: #cbd5e1;
-  color: #0f172a;
+  background-color: var(--surface);
+  border-color: var(--border);
+  color: var(--ink);
 }
 
 .secondary:hover:not(:disabled) {
-  background-color: #f8fafc;
+  background-color: var(--bg);
 }
 
 .danger {
-  background-color: #dc2626;
+  background-color: var(--accent);
   color: #ffffff;
 }
 
 .danger:hover:not(:disabled) {
-  background-color: #b91c1c;
+  background-color: var(--accent-hover);
 }

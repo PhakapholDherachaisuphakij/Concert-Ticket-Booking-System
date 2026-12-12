@@ -1,4 +1,4 @@
-import { createBrowserRouter } from 'react-router';
+import { createBrowserRouter, redirect } from 'react-router';
 import { AppLayout } from '@/components/AppLayout';
 import { LoadingScreen } from '@/components/LoadingScreen';
 import { AdminConcertListPage } from '@/pages/AdminConcertListPage';
@@ -7,6 +7,7 @@ import { ConcertDetailPage } from '@/pages/ConcertDetailPage';
 import { ConcertFormPage } from '@/pages/ConcertFormPage';
 import { ConcertListPage } from '@/pages/ConcertListPage';
 import { ErrorPage } from '@/pages/ErrorPage';
+import { LandingPage } from '@/pages/LandingPage';
 import { LoginPage } from '@/pages/LoginPage';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { RegisterPage } from '@/pages/RegisterPage';
@@ -17,6 +18,7 @@ import {
   concertFormAction,
   concertFormLoader,
   concertsLoader,
+  landingLoader,
 } from '@/routes/concertRoutes';
 
 export const router = createBrowserRouter([
@@ -28,6 +30,15 @@ export const router = createBrowserRouter([
     children: [
       {
         index: true,
+        loader: () => redirect('/landing'),
+      },
+      {
+        path: 'landing',
+        element: <LandingPage />,
+        loader: landingLoader,
+      },
+      {
+        path: 'concerts',
         element: <ConcertListPage />,
         loader: concertsLoader,
       },

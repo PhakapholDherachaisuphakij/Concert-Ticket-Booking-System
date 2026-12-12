@@ -11,9 +11,12 @@ import type {
   CreateConcertInput,
 } from '@/types/concert.type';
 
+export interface LandingLoaderData {
+  hotConcerts: Concert[];
+}
+
 export interface ConcertsLoaderData {
   concerts: Concert[];
-  hotConcerts: Concert[];
   filters: ConcertFilterParams;
 }
 
@@ -29,6 +32,13 @@ export interface ConcertFormActionData {
   error?: string;
 }
 
+export async function landingLoader({
+  request,
+}: LoaderFunctionArgs): Promise<LandingLoaderData> {
+  const hotConcerts = await concertApi.list({ hot: true }, request.signal);
+  return { hotConcerts };
+}
+
 export async function concertsLoader({
   request,
 }: LoaderFunctionArgs): Promise<ConcertsLoaderData> {
@@ -39,16 +49,8 @@ export async function concertsLoader({
     hot: url.searchParams.get('hot') === 'true',
   };
 
-  const [concerts, allHotConcerts] = await Promise.all([
-    concertApi.list(filters, request.signal),
-    concertApi.list({ hot: true }, request.signal),
-  ]);
-
-  const hotConcerts = allHotConcerts.filter(
-    (concert) => concert.isHot && Boolean(concert.imageUrl)
-  );
-
-  return { concerts, hotConcerts, filters };
+  const concerts = await concertApi.list(filters, request.signal);
+  return { concerts, filters };
 }
 
 export async function adminConcertsLoader({

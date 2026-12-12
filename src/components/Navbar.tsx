@@ -11,14 +11,22 @@ export function Navbar() {
   return (
     <header className={styles.navbar}>
       <div className={styles.inner}>
-        <NavLink to="/" className={styles.brand}>
+        <NavLink to="/landing" className={styles.brand}>
           Concert Ticket System
         </NavLink>
 
         <nav className={styles.links} aria-label="Primary navigation">
           <NavLink
-            to="/"
-            end
+            to="/landing"
+            className={({ isActive }) =>
+              `${styles.navLink} ${isActive ? styles.active : ''}`.trim()
+            }
+          >
+            Home
+          </NavLink>
+
+          <NavLink
+            to="/concerts"
             className={({ isActive }) =>
               `${styles.navLink} ${isActive ? styles.active : ''}`.trim()
             }
@@ -37,14 +45,16 @@ export function Navbar() {
             </NavLink>
           )}
 
-          <NavLink
-            to="/checkout"
-            className={({ isActive }) =>
-              `${styles.navLink} ${isActive ? styles.active : ''}`.trim()
-            }
-          >
-            Cart <span className={styles.cartBadge}>{totalCount}</span>
-          </NavLink>
+          {isAuthenticated && (
+            <NavLink
+              to="/checkout"
+              className={({ isActive }) =>
+                `${styles.navLink} ${isActive ? styles.active : ''}`.trim()
+              }
+            >
+              Cart <span className={styles.cartBadge}>{totalCount}</span>
+            </NavLink>
+          )}
 
           <div className={styles.userSection}>
             {isAuthenticated && user ? (

@@ -1,8 +1,17 @@
 :root {
+  --bg: #f8f7f4;
+  --surface: #ffffff;
+  --ink: #141413;
+  --muted: #57534e;
+  --border: #e7e5e4;
+  --accent: #d9381e;
+  --accent-hover: #b82d16;
+  --accent-soft: #fef2f0;
+
   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   line-height: 1.5;
-  color: #111827;
-  background-color: #f8fafc;
+  color: var(--ink);
+  background-color: var(--bg);
 }
 
 *,
