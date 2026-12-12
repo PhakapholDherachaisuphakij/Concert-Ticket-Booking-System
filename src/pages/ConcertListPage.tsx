@@ -1,11 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { Form, Link, useLoaderData, useSubmit } from 'react-router';
+import { Badge } from '@/components/Badge';
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
 import { useCart } from '@/context/AppContext';
 import type { ConcertsLoaderData } from '@/routes/concertRoutes';
 import styles from '@/styles/pages/ConcertListPage.module.css';
-import { formatDate } from '@/utils/formatters';
+import { formatCurrency, formatDate } from '@/utils/formatters';
+
+const HOT_PAGE_SIZE = 4;
 
 export function ConcertListPage() {
   const { concerts, hotConcerts, filters } = useLoaderData<ConcertsLoaderData>();
@@ -14,129 +17,95 @@ export function ConcertListPage() {
 
   const formRef = useRef<HTMLFormElement>(null);
   const searchInputRef = useRef<HTMLInputElement>(null);
+  const debounceRef = useRef<number | null>(null);
+
   const [searchTerm, setSearchTerm] = useState(filters.search ?? '');
-  const [selectedGenre, setSelectedGenre] = useState(filters.genre ?? '');
-  const [onlyHot, setOnlyHot] = useState(Boolean(filters.hot));
+  const [hotPage, setHotPage] = useState(0);
 
-  const recommendedConcerts =
-    hotConcerts ?? concerts.filter((concert) => concert.isHot && concert.imageUrl);
-
-  const [itemsPerPage, setItemsPerPage] = useState(4);
-  const [currentPage, setCurrentPage] = useState(0);
-  const [isPaused, setIsPaused] = useState(false);
-
-
+  // Sync search input when URL filters change (e.g. Reset or browser back/forward)
   useEffect(() => {
-    if (searchTerm === (filters.search ?? '')) return;
+    setSearchTerm(filters.search ?? '');
+  }, [filters.search]);
 
-    const timer = setTimeout(() => {
-      if (formRef.current) {
-        submit(formRef.current, { replace: true, preventScrollReset: true });
-      }
-    }, 350);
+  const totalHotPages = Math.max(1, Math.ceil(hotConcerts.length / HOT_PAGE_SIZE));
+  const safeHotPage = Math.min(hotPage, totalHotPages - 1);
+  const visibleHotConcerts = hotConcerts.slice(
+    safeHotPage * HOT_PAGE_SIZE,
+    safeHotPage * HOT_PAGE_SIZE + HOT_PAGE_SIZE,
+  );
 
-    return () => clearTimeout(timer);
-  }, [searchTerm, filters.search, submit]);
-
-  useEffect(() => {
-    const updateItemsPerPage = () => {
-      if (window.innerWidth <= 560) {
-        setItemsPerPage(1);
-      } else if (window.innerWidth <= 900) {
-        setItemsPerPage(2);
-      } else {
-        setItemsPerPage(4);
-      }
-    };
-
-    updateItemsPerPage();
-    window.addEventListener('resize', updateItemsPerPage);
-    return () => window.removeEventListener('resize', updateItemsPerPage);
-  }, []);
-
-  const totalPages = Math.max(1, Math.ceil(recommendedConcerts.length / itemsPerPage));
-  const activePage = currentPage % totalPages;
-
-  useEffect(() => {
-    if (totalPages <= 1 || isPaused) return;
-
-    const timer = setInterval(() => {
-      setCurrentPage((prev) => (prev + 1) % totalPages);
-    }, 4500);
-
-    return () => clearInterval(timer);
-  }, [totalPages, isPaused]);
-
-  const handlePrevPage = () => {
-    setCurrentPage((prev) => (prev === 0 ? totalPages - 1 : prev - 1));
+  const submitFilters = () => {
+    if (formRef.current) {
+      submit(formRef.current, { replace: true, preventScrollReset: true });
+    }
   };
 
-  const handleNextPage = () => {
-    setCurrentPage((prev) => (prev + 1) % totalPages);
+  const handleSearchChange = (value: string) => {
+    setSearchTerm(value);
+    if (debounceRef.current) {
+      window.clearTimeout(debounceRef.current);
+    }
+    debounceRef.current = window.setTimeout(() => {
+      submitFilters();
+    }, 300);
   };
 
   const handleResetFilters = () => {
+    if (debounceRef.current) {
+      window.clearTimeout(debounceRef.current);
+    }
     setSearchTerm('');
-    setSelectedGenre('');
-    setOnlyHot(false);
     submit({}, { method: 'get', replace: true, preventScrollReset: true });
     searchInputRef.current?.focus();
   };
 
+  const hasActiveFilters = Boolean(searchTerm || filters.genre || filters.hot);
+
   return (
     <section>
-      {recommendedConcerts.length > 0 && (
-        <div
-          className={styles.recommendSection}
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
-        >
+      {hotConcerts.length > 0 && (
+        <div className={styles.recommendSection}>
           <div className={styles.recommendHeader}>
             <h1 className={styles.recommendTitle}>คอนเสิร์ตที่ป็อปที่สุดในตอนนี้</h1>
           </div>
 
           <div className={styles.sliderWrapper}>
-            {totalPages > 1 && (
+            {totalHotPages > 1 && (
               <button
                 type="button"
                 className={`${styles.navButton} ${styles.navLeft}`}
-                onClick={handlePrevPage}
+                onClick={() =>
+                  setHotPage((prev) => (prev - 1 + totalHotPages) % totalHotPages)
+                }
                 aria-label="หน้าก่อนหน้า"
               >
                 &#8249;
               </button>
             )}
 
-            <div className={styles.sliderViewport}>
-              <div
-                className={styles.sliderTrack}
-                style={{
-                  transform: `translateX(calc(-${activePage * 100}% - ${activePage * 0.75}rem))`,
-                }}
-              >
-                {recommendedConcerts.map((concert) => (
-                  <Link
-                    key={concert.id}
-                    to={`/concerts/${concert.id}`}
-                    className={styles.recommendCardItem}
-                    aria-label={concert.title}
-                  >
-                    <img
-                      src={concert.imageUrl}
-                      alt={concert.title}
-                      className={styles.recommendImage}
-                      loading="lazy"
-                    />
-                  </Link>
-                ))}
-              </div>
+            <div className={styles.recommendGrid}>
+              {visibleHotConcerts.map((concert) => (
+                <Link
+                  key={concert.id}
+                  to={`/concerts/${concert.id}`}
+                  className={styles.recommendCardItem}
+                  aria-label={concert.title}
+                >
+                  <img
+                    src={concert.imageUrl}
+                    alt={concert.title}
+                    className={styles.recommendImage}
+                    loading="lazy"
+                  />
+                </Link>
+              ))}
             </div>
 
-            {totalPages > 1 && (
+            {totalHotPages > 1 && (
               <button
                 type="button"
                 className={`${styles.navButton} ${styles.navRight}`}
-                onClick={handleNextPage}
+                onClick={() => setHotPage((prev) => (prev + 1) % totalHotPages)}
                 aria-label="หน้าถัดไป"
               >
                 &#8250;
@@ -144,16 +113,16 @@ export function ConcertListPage() {
             )}
           </div>
 
-          {totalPages > 1 && (
+          {totalHotPages > 1 && (
             <div className={styles.dotsContainer}>
-              {Array.from({ length: totalPages }).map((_, index) => (
+              {Array.from({ length: totalHotPages }).map((_, index) => (
                 <button
                   key={index}
                   type="button"
                   className={`${styles.dot} ${
-                    index === activePage ? styles.dotActive : ''
+                    index === safeHotPage ? styles.dotActive : ''
                   }`}
-                  onClick={() => setCurrentPage(index)}
+                  onClick={() => setHotPage(index)}
                   aria-label={`ไปยังหน้าที่ ${index + 1}`}
                 />
               ))}
@@ -183,7 +152,7 @@ export function ConcertListPage() {
           name="search"
           className={styles.searchInput}
           value={searchTerm}
-          onChange={(event) => setSearchTerm(event.target.value)}
+          onChange={(event) => handleSearchChange(event.target.value)}
           placeholder="ค้นหาชื่อคอนเสิร์ต, ศิลปิน หรือสถานที่จัดงาน..."
           aria-label="ค้นหาคอนเสิร์ต"
         />
@@ -191,14 +160,8 @@ export function ConcertListPage() {
         <select
           name="genre"
           className={styles.selectInput}
-          value={selectedGenre}
-          onChange={(event) => {
-            setSelectedGenre(event.target.value);
-            submit(event.currentTarget.form, {
-              replace: true,
-              preventScrollReset: true,
-            });
-          }}
+          value={filters.genre ?? ''}
+          onChange={submitFilters}
           aria-label="กรองตามแนวเพลง"
         >
           <option value="">ทุกแนวเพลง</option>
@@ -217,19 +180,13 @@ export function ConcertListPage() {
             type="checkbox"
             name="hot"
             value="true"
-            checked={onlyHot}
-            onChange={(event) => {
-              setOnlyHot(event.target.checked);
-              submit(event.currentTarget.form, {
-                replace: true,
-                preventScrollReset: true,
-              });
-            }}
+            checked={Boolean(filters.hot)}
+            onChange={submitFilters}
           />
           <span>เฉพาะยอดนิยม (Hot)</span>
         </label>
 
-        {(searchTerm || selectedGenre || onlyHot) && (
+        {hasActiveFilters && (
           <Button variant="secondary" size="sm" onClick={handleResetFilters}>
             ล้างตัวกรอง
           </Button>
@@ -255,6 +212,11 @@ export function ConcertListPage() {
                 </Link>
               )}
 
+              <div className={styles.badgeGroup}>
+                <Badge>{concert.genre}</Badge>
+                {concert.isHot && <Badge variant="hot">ยอดนิยม</Badge>}
+              </div>
+
               <h2 className={styles.title}>
                 <Link to={`/concerts/${concert.id}`}>{concert.title}</Link>
               </h2>
@@ -262,6 +224,7 @@ export function ConcertListPage() {
               <div className={styles.meta}>
                 <span>สถานที่: {concert.venue}</span>
                 <span>วันที่แสดง: {formatDate(concert.date)}</span>
+                <strong>{formatCurrency(concert.price)}</strong>
               </div>
 
               <div className={styles.cardFooter}>

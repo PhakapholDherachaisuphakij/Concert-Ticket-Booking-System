@@ -1,34 +1,29 @@
+import { apiRequest, getNextNumericId } from '@/api/client';
 import type { Booking, CreateBookingInput } from '@/types/booking.type';
 
-const API_BASE_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:3001';
+const BOOKINGS_ENDPOINT = '/bookings';
 
 export const bookingApi = {
-  async getByUserId(userId: string, signal?: AbortSignal): Promise<Booking[]> {
-    const response = await fetch(
-      `${API_BASE_URL}/bookings?userId=${encodeURIComponent(userId)}`,
-      { signal }
-    );
-
-    if (!response.ok) {
-      throw new Error('ไม่สามารถโหลดข้อมูลตั๋วของฉันได้');
-    }
-
-    return response.json();
+  async listByUser(userId: string, signal?: AbortSignal): Promise<Booking[]> {
+    return apiRequest<Booking[]>(BOOKINGS_ENDPOINT, {
+      method: 'GET',
+      params: { userId },
+      signal,
+    });
   },
 
   async create(input: CreateBookingInput): Promise<Booking> {
-    const response = await fetch(`${API_BASE_URL}/bookings`, {
+    const existing = await apiRequest<Booking[]>(BOOKINGS_ENDPOINT, { method: 'GET' });
+    const payload: Booking = {
+      id: getNextNumericId(existing),
+      ...input,
+      status: 'confirmed',
+      bookedAt: new Date().toISOString(),
+    };
+
+    return apiRequest<Booking>(BOOKINGS_ENDPOINT, {
       method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify(input),
+      body: payload,
     });
-
-    if (!response.ok) {
-      throw new Error('ไม่สามารถบันทึกข้อมูลการสั่งซื้อได้');
-    }
-
-    return response.json();
   },
 };
