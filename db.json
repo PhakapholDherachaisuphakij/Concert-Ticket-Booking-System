@@ -5,13 +5,14 @@
       "title": "Neon Echoes World Tour 2026",
       "artist": "The Midnight Pulse",
       "venue": "Impact Arena, Muang Thong Thani",
-      "date": "2026-08-15T19:00:00.000Z",
+      "date": "2026-08-15T00:00:00.000Z",
       "genre": "synthwave",
       "price": 3500,
       "availableSeats": 120,
       "totalSeats": 500,
       "isHot": true,
       "status": "active",
+      "imageUrl": "https://cdnali.zipeventapp.com/images/events/3AF7698A-949D-4D1E-9504-D64A0D3DE4F7/xl-6E4302E8-3BC0-4686-95AC-35A6ECCF25B7.jpg.webp",
       "description": "Experience an electrifying synthwave night with full laser production and special guest performers.",
       "createdAt": "2026-01-05T10:00:00.000Z"
     },
@@ -27,6 +28,7 @@
       "totalSeats": 300,
       "isHot": true,
       "status": "active",
+      "imageUrl": "https://cdnali.zipeventapp.com/images/events/FFC22F54-3E13-4085-860B-3A1070A3103C/xl-4A20EBC9-35ED-4112-886D-0C85702951F1.jpg.webp",
       "description": "Six indie bands sharing one stage for an unforgettable evening of live music.",
       "createdAt": "2026-01-08T10:00:00.000Z"
     },
@@ -42,6 +44,7 @@
       "totalSeats": 250,
       "isHot": false,
       "status": "active",
+      "imageUrl": "https://cdnali.zipeventapp.com/images/events/8910BFE3-18B2-4FD7-BAB0-7C820CC982DF/xl-5F5B49C1-8153-4CE8-A22E-6A206CAB928D.jpg.webp",
       "description": "A curated classical repertoire featuring timeless film scores and orchestral masterpieces.",
       "createdAt": "2026-01-10T10:00:00.000Z"
     },
@@ -57,6 +60,7 @@
       "totalSeats": 400,
       "isHot": true,
       "status": "active",
+      "imageUrl": "https://cdnali.zipeventapp.com/images/events/9B3E388D-0647-4D4B-95C9-8A3BE7D93B08/xl-9644E1BA-A6E1-4945-A6FF-163B3F390EE1.jpg.webp",
       "description": "High-energy alternative rock concert celebrating their latest studio album.",
       "createdAt": "2026-01-12T10:00:00.000Z"
     },
@@ -72,6 +76,7 @@
       "totalSeats": 150,
       "isHot": false,
       "status": "active",
+      "imageUrl": "https://cdnali.zipeventapp.com/images/events/337B4A9D-5CD8-4564-B73E-D1E10EDD015A/xl-D652CC8B-13D9-4223-8C3E-CCDA3855C8C3.jpg.webp",
       "description": "An intimate acoustic showcase with stripped-back arrangements and storytelling.",
       "createdAt": "2026-01-15T10:00:00.000Z"
     },
@@ -87,6 +92,7 @@
       "totalSeats": 1000,
       "isHot": true,
       "status": "active",
+      "imageUrl": "https://cdnali.zipeventapp.com/images/events/B42187D1-5348-4A29-8001-FB09E01012F6/xl-BE706BFC-92AB-4091-96D7-5F818F137CD0.jpg.webp",
       "description": "The biggest pop festival of the year featuring dazzling choreography and fireworks.",
       "createdAt": "2026-01-18T10:00:00.000Z"
     },
@@ -102,6 +108,7 @@
       "totalSeats": 120,
       "isHot": false,
       "status": "active",
+      "imageUrl": "https://cdnali.zipeventapp.com/images/events/803A0E0A-2CAE-4A1A-99A0-D77DEFD18385/xl-73606C5F-806C-4C8E-BD56-95917F75FF66.jpg.webp",
       "description": "Smooth saxophone, upright bass, and late-night jazz improvisation.",
       "createdAt": "2026-01-20T10:00:00.000Z"
     },
@@ -117,6 +124,7 @@
       "totalSeats": 600,
       "isHot": true,
       "status": "active",
+      "imageUrl": "https://cdnali.zipeventapp.com/images/events/4AA170EC-79E8-4E85-B924-D3060B2B6EA8/xl-A69E3A28-E45E-4AB7-86B7-5BE9FC8FEE22.jpg.webp",
       "description": "Immersive 360-degree visual stage with top electronic and drum-and-bass acts.",
       "createdAt": "2026-01-22T10:00:00.000Z"
     },
@@ -132,6 +140,7 @@
       "totalSeats": 350,
       "isHot": false,
       "status": "inactive",
+      "imageUrl": "https://cdnali.zipeventapp.com/images/events/FD782901-70AA-4ED4-B793-F25448D666A0/xl-E3CEAFBB-15B2-45C3-9C86-F5A584133D0E.jpg.webp",
       "description": "Sold-out throwback concert celebrating classic 90s hits.",
       "createdAt": "2026-01-25T10:00:00.000Z"
     },
@@ -147,6 +156,7 @@
       "totalSeats": 450,
       "isHot": false,
       "status": "active",
+      "imageUrl": "https://cdnali.zipeventapp.com/images/events/53201AC1-E78D-488C-9B61-966E8604A066/xl-6BF06FD2-3F2F-435D-A4A9-CF4BB2D7FEC4.jpg.webp",
       "description": "Year-end rock celebration with pyrotechnics and extended encore sets.",
       "createdAt": "2026-01-28T10:00:00.000Z"
     }
@@ -265,5 +275,6 @@
       "role": "user",
       "createdAt": "2026-01-03T00:00:00.000Z"
     }
-  ]
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
 }

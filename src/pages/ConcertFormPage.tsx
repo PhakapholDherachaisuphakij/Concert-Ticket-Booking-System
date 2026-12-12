@@ -22,6 +22,7 @@ interface FormErrors {
   artist?: string;
   venue?: string;
   date?: string;
+  imageUrl?: string;
   price?: string;
   availableSeats?: string;
   totalSeats?: string;
@@ -36,6 +37,15 @@ function toDateInputValue(isoString?: string): string {
     return '';
   }
   return date.toISOString().slice(0, 10);
+}
+
+function isValidHttpUrl(value: string): boolean {
+  try {
+    const parsedUrl = new URL(value);
+    return parsedUrl.protocol === 'http:' || parsedUrl.protocol === 'https:';
+  } catch {
+    return false;
+  }
 }
 
 export function ConcertFormPage() {
@@ -54,6 +64,7 @@ export function ConcertFormPage() {
   const [date, setDate] = useState(toDateInputValue(concert?.date));
   const [genre, setGenre] = useState(concert?.genre ?? 'pop');
   const [status, setStatus] = useState<ConcertStatus>(concert?.status ?? 'active');
+  const [imageUrl, setImageUrl] = useState(concert?.imageUrl ?? '');
   const [price, setPrice] = useState(String(concert?.price ?? 1500));
   const [availableSeats, setAvailableSeats] = useState(
     String(concert?.availableSeats ?? 100),
@@ -88,6 +99,11 @@ export function ConcertFormPage() {
     }
     if (!date) {
       nextErrors.date = 'กรุณาเลือกวันที่แสดง';
+    }
+    if (!imageUrl.trim()) {
+      nextErrors.imageUrl = 'กรุณากรอกลิงก์รูปภาพคอนเสิร์ต';
+    } else if (!isValidHttpUrl(imageUrl.trim())) {
+      nextErrors.imageUrl = 'ลิงก์รูปภาพไม่ถูกต้อง (ต้องขึ้นต้นด้วย http:// หรือ https://)';
     }
 
     const numPrice = Number(price);
@@ -125,6 +141,7 @@ export function ConcertFormPage() {
         date,
         genre,
         status,
+        imageUrl,
         price,
         availableSeats,
         totalSeats,
@@ -157,6 +174,15 @@ export function ConcertFormPage() {
               value={title}
               onChange={(event) => setTitle(event.target.value)}
               placeholder="เช่น Neon Echoes World Tour"
+            />
+          </FormField>
+
+          <FormField label="ลิงก์รูปภาพ" required error={errors.imageUrl}>
+            <input
+              type="url"
+              value={imageUrl}
+              onChange={(event) => setImageUrl(event.target.value)}
+              placeholder="https://example.com/poster.jpg"
             />
           </FormField>
 

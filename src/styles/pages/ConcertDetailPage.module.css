@@ -1,8 +1,111 @@
+/* --- Layout หลักแบบ Zipevent ในโทนสีสว่างเดิม --- */
+.heroSection {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  padding: 2rem 1.5rem;
+  margin-bottom: 1.5rem;
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+/* ภาพโปสเตอร์เบลอจางๆ โทนสว่าง */
+.heroBackdrop {
+  position: absolute;
+  inset: -24px;
+  background-size: cover;
+  background-position: center;
+  filter: blur(32px) opacity(0.22);
+  transform: scale(1.08);
+  z-index: 0;
+}
+
+/* เลเยอร์สีขาวโปร่งแสงเพื่อให้ตัวหนังสือสีเข้มอ่านง่ายชัดเจน */
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.78) 0%,
+    rgba(248, 250, 252, 0.92) 100%
+  );
+  z-index: 1;
+}
+
+.heroContent {
+  position: relative;
+  z-index: 2;
+}
+
+/* สีลิงก์ย้อนกลับแบบเดิมเป๊ะ */
 .backLink {
   display: inline-block;
-  margin-bottom: 1rem;
+  margin-bottom: 1.25rem;
   color: #2563eb;
   font-weight: 500;
+  text-decoration: none;
+  transition: opacity 0.15s ease;
+}
+
+.backLink:hover {
+  opacity: 0.8;
+}
+
+/* --- จัดเรียง 2 คอลัมน์ (Poster ซ้าย / Blur Card ขวา) --- */
+.heroRow {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .heroRow {
+    flex-direction: row;
+    align-items: stretch;
+    gap: 2rem;
+  }
+}
+
+.posterCol {
+  flex: 0 0 100%;
+}
+
+@media (min-width: 768px) {
+  .posterCol {
+    flex: 0 0 32%;
+    max-width: 320px;
+  }
+}
+
+.posterWrapper {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+  background: #ffffff;
+}
+
+.posterImage {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+}
+
+/* --- กล่องข้อมูลโปร่งแสงโทนขาว (Light Glassmorphism) --- */
+.blurCard {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
 }
 
 .header {
@@ -10,6 +113,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
+  margin-bottom: 0.75rem;
 }
 
 .badges {
@@ -17,15 +121,20 @@
   gap: 0.4rem;
 }
 
-.muted {
-  color: #64748b;
+.title {
+  margin: 0 0 1.25rem;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #0f172a;
 }
 
+/* --- ใช้ metaGrid และสีเดิมทั้งหมด --- */
 .metaGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: 1rem;
-  margin: 1rem 0;
+  margin: 1rem 0 1.5rem;
 }
 
 .metaGrid dt {
@@ -36,14 +145,45 @@
 .metaGrid dd {
   margin: 0.25rem 0 0;
   font-weight: 600;
+  color: #0f172a;
 }
 
+/* --- ปุ่ม Action ด้านล่าง --- */
 .actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 0.75rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #e2e8f0;
 }
 
+.ticketBtn {
+  border-radius: 999px !important;
+  padding-left: 1.4rem !important;
+  padding-right: 1.4rem !important;
+}
+
+.viewDetailsBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 1rem;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #334155;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.viewDetailsBtn:hover {
+  background: #f1f5f9;
+}
+
+/* ปุ่ม .editLink สไตล์เดิมเป๊ะ */
 .editLink {
   display: inline-flex;
   align-items: center;
@@ -52,6 +192,21 @@
   border-radius: 8px;
   border: 1px solid #cbd5e1;
   background: #ffffff;
+  color: inherit;
   font-weight: 500;
+  text-decoration: none;
   white-space: nowrap;
+  margin-left: auto;
+}
+
+.editLink:hover {
+  background: #f8fafc;
+}
+
+/* --- ส่วนรายละเอียดด้านล่าง --- */
+.muted {
+  color: #64748b;
+  line-height: 1.65;
+  white-space: pre-line;
+  margin: 0.5rem 0 0;
 }
