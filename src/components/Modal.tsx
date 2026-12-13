@@ -1,5 +1,5 @@
 import { useEffect, type ReactNode } from 'react';
-import styles from '@/styles/components/Modal.module.css';
+import styles from '@/index.module.css';
 
 export interface ModalProps {
   isOpen: boolean;
@@ -31,28 +31,28 @@ export function Modal({ isOpen, title, onClose, children, footer }: ModalProps) 
 
   return (
     <div
-      className={styles.backdrop}
+      className={styles['modal-backdrop']}
       role="dialog"
       aria-modal="true"
       aria-labelledby="modal-title"
       onClick={onClose}
     >
-      <div className={styles.dialog} onClick={(event) => event.stopPropagation()}>
-        <div className={styles.header}>
-          <h2 id="modal-title" className={styles.title}>
+      <div className={styles['modal-dialog']} onClick={(event) => event.stopPropagation()}>
+        <div className={styles['modal-header']}>
+          <h2 id="modal-title" className={styles['modal-title']}>
             {title}
           </h2>
           <button
             type="button"
-            className={styles.closeButton}
+            className={styles['modal-close-button']}
             onClick={onClose}
             aria-label="Close modal"
           >
             &times;
           </button>
         </div>
-        <div className={styles.body}>{children}</div>
-        {footer && <div className={styles.footer}>{footer}</div>}
+        <div className={styles['modal-body']}>{children}</div>
+        {footer && <div className={styles['modal-footer']}>{footer}</div>}
       </div>
     </div>
   );

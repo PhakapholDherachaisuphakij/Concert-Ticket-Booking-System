@@ -1,4 +1,5 @@
-import styles from '@/styles/components/LoadingScreen.module.css';
+
+import styles from '@/index.module.css';
 
 export interface LoadingScreenProps {
   message?: string;
@@ -6,8 +7,8 @@ export interface LoadingScreenProps {
 
 export function LoadingScreen({ message = 'Loading...' }: LoadingScreenProps) {
   return (
-    <div className={styles.container} role="status" aria-live="polite">
-      <div className={styles.spinner} aria-hidden="true" />
+    <div className={styles['loading-screen-container']} role="status" aria-live="polite">
+      <div className={styles['loading-screen-spinner']} aria-hidden="true" />
       <p>{message}</p>
     </div>
   );

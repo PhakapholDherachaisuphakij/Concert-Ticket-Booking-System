@@ -5,11 +5,8 @@ const BOOKINGS_ENDPOINT = '/bookings';
 
 export const bookingApi = {
   async listByUser(userId: string, signal?: AbortSignal): Promise<Booking[]> {
-    return apiRequest<Booking[]>(BOOKINGS_ENDPOINT, {
-      method: 'GET',
-      params: { userId },
-      signal,
-    });
+    const query = new URLSearchParams({ userId });
+    return apiRequest<Booking[]>(`${BOOKINGS_ENDPOINT}?${query}`, { signal });
   },
 
   async create(input: CreateBookingInput): Promise<Booking> {
@@ -23,7 +20,7 @@ export const bookingApi = {
 
     return apiRequest<Booking>(BOOKINGS_ENDPOINT, {
       method: 'POST',
-      body: payload,
+      body: JSON.stringify(payload),
     });
   },
 };

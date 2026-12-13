@@ -1,25 +1,24 @@
 import { NavLink } from 'react-router';
+import styles from '@/index.module.css';
 import { Badge } from '@/components/Badge';
 import { Button } from '@/components/Button';
-import { useAuth, useCart } from '@/context/AppContext';
-import styles from '@/styles/components/Navbar.module.css';
+import { useApp } from '@/context/AppContext';
 
 export function Navbar() {
-  const { user, isAuthenticated, isAdmin, logout } = useAuth();
-  const { totalCount } = useCart();
+  const { user, isAuthenticated, isAdmin, logout, totalCount } = useApp();
 
   return (
-    <header className={styles.navbar}>
-      <div className={styles.inner}>
-        <NavLink to="/landing" className={styles.brand}>
+    <header className={styles['navbar']}>
+      <div className={styles['navbar-inner']}>
+        <NavLink to="/landing" className={styles['navbar-brand']}>
           Concert Ticket System
         </NavLink>
 
-        <nav className={styles.links} aria-label="Primary navigation">
+        <nav className={styles['navbar-links']} aria-label="Primary navigation">
           <NavLink
             to="/landing"
             className={({ isActive }) =>
-              `${styles.navLink} ${isActive ? styles.active : ''}`.trim()
+              `${styles['navbar-nav-link']} ${isActive ? styles['navbar-active'] : ''}`.trim()
             }
           >
             Home
@@ -28,7 +27,7 @@ export function Navbar() {
           <NavLink
             to="/concerts"
             className={({ isActive }) =>
-              `${styles.navLink} ${isActive ? styles.active : ''}`.trim()
+              `${styles['navbar-nav-link']} ${isActive ? styles['navbar-active'] : ''}`.trim()
             }
           >
             Concerts
@@ -38,7 +37,7 @@ export function Navbar() {
             <NavLink
               to="/admin"
               className={({ isActive }) =>
-                `${styles.navLink} ${isActive ? styles.active : ''}`.trim()
+                `${styles['navbar-nav-link']} ${isActive ? styles['navbar-active'] : ''}`.trim()
               }
             >
               Admin
@@ -49,17 +48,17 @@ export function Navbar() {
             <NavLink
               to="/checkout"
               className={({ isActive }) =>
-                `${styles.navLink} ${isActive ? styles.active : ''}`.trim()
+                `${styles['navbar-nav-link']} ${isActive ? styles['navbar-active'] : ''}`.trim()
               }
             >
-              Cart <span className={styles.cartBadge}>{totalCount}</span>
+              Cart <span className={styles['navbar-cart-badge']}>{totalCount}</span>
             </NavLink>
           )}
 
-          <div className={styles.userSection}>
+          <div className={styles['navbar-user-section']}>
             {isAuthenticated && user ? (
               <>
-                <span className={styles.userName}>{user.username}</span>
+                <span className={styles['navbar-user-name']}>{user.username}</span>
                 {isAdmin && <Badge variant="hot">Admin</Badge>}
                 <Button variant="secondary" size="sm" onClick={logout}>
                   Logout
@@ -70,7 +69,7 @@ export function Navbar() {
                 <NavLink
                   to="/login"
                   className={({ isActive }) =>
-                    `${styles.navLink} ${isActive ? styles.active : ''}`.trim()
+                    `${styles['navbar-nav-link']} ${isActive ? styles['navbar-active'] : ''}`.trim()
                   }
                 >
                   Login
@@ -78,7 +77,7 @@ export function Navbar() {
                 <NavLink
                   to="/register"
                   className={({ isActive }) =>
-                    `${styles.navLink} ${isActive ? styles.active : ''}`.trim()
+                    `${styles['navbar-nav-link']} ${isActive ? styles['navbar-active'] : ''}`.trim()
                   }
                 >
                   Register

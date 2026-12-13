@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import styles from '@/styles/components/Card.module.css';
+import styles from '@/index.module.css';
 
 export interface CardProps {
   children: ReactNode;
@@ -10,7 +10,7 @@ export interface CardProps {
 export function Card({ children, hoverable = false, className = '' }: CardProps) {
   return (
     <article
-      className={`${styles.card} ${hoverable ? styles.hoverable : ''} ${className}`.trim()}
+      className={`${styles.card} ${hoverable ? styles['card-hoverable'] : ''} ${className}`.trim()}
     >
       {children}
     </article>

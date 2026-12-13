@@ -1,12 +1,12 @@
 import { useState, type FormEvent } from 'react';
+import styles from '@/index.module.css';
 import { Link, useNavigate } from 'react-router';
 import { authApi } from '@/api/authApi';
 import { ApiError } from '@/api/client';
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
 import { FormField } from '@/components/FormField';
-import { useAppDispatch } from '@/context/AppContext';
-import styles from '@/styles/pages/AuthPage.module.css';
+import { useApp } from '@/context/AppContext';
 
 interface LoginErrors {
   username?: string;
@@ -14,7 +14,7 @@ interface LoginErrors {
 }
 
 export function LoginPage() {
-  const dispatch = useAppDispatch();
+  const { login } = useApp();
   const navigate = useNavigate();
 
   const [username, setUsername] = useState('');
@@ -23,22 +23,17 @@ export function LoginPage() {
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const validate = (): LoginErrors => {
-    const nextErrors: LoginErrors = {};
-    if (!username.trim()) {
-      nextErrors.username = 'Username is required.';
-    }
-    if (!password) {
-      nextErrors.password = 'Password is required.';
-    }
-    return nextErrors;
-  };
-
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setSubmitError(null);
 
-    const validationErrors = validate();
+    const validationErrors: LoginErrors = {};
+    if (!username.trim()) {
+      validationErrors.username = 'Username is required.';
+    }
+    if (!password) {
+      validationErrors.password = 'Password is required.';
+    }
     setErrors(validationErrors);
     if (Object.keys(validationErrors).length > 0) {
       return;
@@ -47,35 +42,32 @@ export function LoginPage() {
     setIsSubmitting(true);
     try {
       const user = await authApi.login({ username, password });
-      dispatch({ type: 'LOGIN', payload: user });
+      login(user);
       navigate(user.role === 'admin' ? '/admin' : '/');
     } catch (error) {
-      if (error instanceof ApiError) {
-        setSubmitError(error.message);
-      } else {
-        setSubmitError('Unable to login. Please try again.');
-      }
+      setSubmitError(error instanceof ApiError ? error.message : 'Unable to login. Please try again.');
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <section className={styles.wrapper}>
+    <section className={styles['auth-wrapper']}>
       <Card>
         <h1>Login</h1>
-        <p className={styles.subtitle}>Sign in to book tickets or manage concerts.</p>
+        <p className={styles['auth-subtitle']}>Sign in to book tickets or manage concerts.</p>
 
         {submitError && (
-          <div className={styles.alertError} role="alert">
+          <div className={styles['auth-alert-error']} role="alert">
             {submitError}
           </div>
         )}
 
-        <form className={styles.form} onSubmit={handleSubmit} noValidate>
+        <form className={styles['auth-form']} onSubmit={handleSubmit} noValidate>
           <FormField label="Username" required error={errors.username}>
             <input
               type="text"
+              name="username"
               value={username}
               onChange={(event) => setUsername(event.target.value)}
               placeholder="Enter username"
@@ -86,6 +78,7 @@ export function LoginPage() {
           <FormField label="Password" required error={errors.password}>
             <input
               type="password"
+              name="password"
               value={password}
               onChange={(event) => setPassword(event.target.value)}
               placeholder="Enter password"
@@ -98,15 +91,15 @@ export function LoginPage() {
           </Button>
         </form>
 
-        <div className={styles.hintBox}>
+        <div className={styles['auth-hint-box']}>
           <strong>Demo Accounts:</strong>
           <div>Admin: <code>admin</code> / <code>1234</code></div>
           <div>User: <code>pk</code> / <code>1234</code> or <code>mix</code> / <code>1234</code></div>
         </div>
 
-        <p className={styles.footerText}>
+        <p className={styles['auth-footer-text']}>
           Don&apos;t have an account?{' '}
-          <Link to="/register" className={styles.footerLink}>
+          <Link to="/register" className={styles['auth-footer-link']}>
             Register
           </Link>
         </p>

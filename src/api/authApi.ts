@@ -11,10 +11,8 @@ function toPublicUser(user: User): PublicUser {
 export const authApi = {
   async login({ username, password }: LoginInput): Promise<PublicUser> {
     const trimmedUsername = username.trim();
-    const users = await apiRequest<User[]>(USERS_ENDPOINT, {
-      method: 'GET',
-      params: { username: trimmedUsername },
-    });
+    const query = new URLSearchParams({ username: trimmedUsername });
+    const users = await apiRequest<User[]>(`${USERS_ENDPOINT}?${query}`);
 
     const matched = users.find(
       (user) => user.username === trimmedUsername && user.password === password,
@@ -51,7 +49,7 @@ export const authApi = {
 
     const created = await apiRequest<User>(USERS_ENDPOINT, {
       method: 'POST',
-      body: newUserPayload,
+      body: JSON.stringify(newUserPayload),
     });
 
     return toPublicUser(created);

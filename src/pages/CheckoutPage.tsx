@@ -1,15 +1,14 @@
 import { useState } from 'react';
+import styles from '@/index.module.css';
 import { Link } from 'react-router';
 import { bookingApi } from '@/api/bookingApi';
 import { concertApi } from '@/api/concertApi';
 import { Button } from '@/components/Button';
-import { useAuth, useCart } from '@/context/AppContext';
-import styles from '@/styles/pages/CheckoutPage.module.css';
+import { useApp } from '@/context/AppContext';
 import { formatCurrency } from '@/utils/formatters';
 
 export function CheckoutPage() {
-  const { user, isAuthenticated } = useAuth();
-  const { cart, totalAmount, dispatch } = useCart();
+  const { user, isAuthenticated, cart, totalAmount, updateQuantity, removeFromCart, clearCart } = useApp();
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -17,10 +16,10 @@ export function CheckoutPage() {
 
   if (!isAuthenticated || !user) {
     return (
-      <section className={styles.emptyState}>
+      <section className={styles['checkout-empty-state']}>
         <h1>Login Required</h1>
-        <p className={styles.muted}>Please sign in to view your cart and complete checkout.</p>
-        <Link to="/login" className={styles.browseLink}>
+        <p className={styles['checkout-muted']}>Please sign in to view your cart and complete checkout.</p>
+        <Link to="/login" className={styles['checkout-browse-link']}>
           Login
         </Link>
       </section>
@@ -29,12 +28,12 @@ export function CheckoutPage() {
 
   if (orderCompleted) {
     return (
-      <section className={styles.emptyState}>
+      <section className={styles['checkout-empty-state']}>
         <h1>Booking Confirmed</h1>
-        <p className={styles.muted}>
+        <p className={styles['checkout-muted']}>
           Your tickets have been reserved and remaining seats have been updated.
         </p>
-        <Link to="/concerts" className={styles.browseLink}>
+        <Link to="/concerts" className={styles['checkout-browse-link']}>
           Browse More Concerts
         </Link>
       </section>
@@ -43,10 +42,10 @@ export function CheckoutPage() {
 
   if (cart.length === 0) {
     return (
-      <section className={styles.emptyState}>
+      <section className={styles['checkout-empty-state']}>
         <h1>Your Cart is Empty</h1>
-        <p className={styles.muted}>Add concert tickets from the catalog to review them here.</p>
-        <Link to="/concerts" className={styles.browseLink}>
+        <p className={styles['checkout-muted']}>Add concert tickets from the catalog to review them here.</p>
+        <Link to="/concerts" className={styles['checkout-browse-link']}>
           Browse Concerts
         </Link>
       </section>
@@ -79,7 +78,7 @@ export function CheckoutPage() {
         });
       }
 
-      dispatch({ type: 'CLEAR_CART' });
+      clearCart();
       setOrderCompleted(true);
     } catch (error) {
       setErrorMessage(
@@ -92,15 +91,15 @@ export function CheckoutPage() {
 
   return (
     <section>
-      <div className={styles.header}>
+      <div className={styles['checkout-header']}>
         <div>
           <h1>Checkout Summary</h1>
-          <p className={styles.muted}>Review ticket quantities or confirm your booking.</p>
+          <p className={styles['checkout-muted']}>Review ticket quantities or confirm your booking.</p>
         </div>
         <Button
           variant="secondary"
           disabled={isSubmitting}
-          onClick={() => dispatch({ type: 'CLEAR_CART' })}
+          onClick={clearCart}
         >
           Clear Cart
         </Button>
@@ -121,8 +120,8 @@ export function CheckoutPage() {
         </div>
       )}
 
-      <div className={styles.tableWrapper}>
-        <table className={styles.table}>
+      <div className={styles['checkout-table-wrapper']}>
+        <table className={styles['checkout-table']}>
           <thead>
             <tr>
               <th>Concert</th>
@@ -140,17 +139,12 @@ export function CheckoutPage() {
                 </td>
                 <td>{formatCurrency(concert.price)}</td>
                 <td>
-                  <div className={styles.qtyControls}>
+                  <div className={styles['checkout-qty-controls']}>
                     <Button
                       variant="secondary"
                       size="sm"
                       disabled={isSubmitting}
-                      onClick={() =>
-                        dispatch({
-                          type: 'UPDATE_CART_QUANTITY',
-                          payload: { concertId: concert.id, quantity: quantity - 1 },
-                        })
-                      }
+                      onClick={() => updateQuantity(concert.id, quantity - 1)}
                     >
                       -
                     </Button>
@@ -159,12 +153,7 @@ export function CheckoutPage() {
                       variant="secondary"
                       size="sm"
                       disabled={isSubmitting || quantity >= concert.availableSeats}
-                      onClick={() =>
-                        dispatch({
-                          type: 'UPDATE_CART_QUANTITY',
-                          payload: { concertId: concert.id, quantity: quantity + 1 },
-                        })
-                      }
+                      onClick={() => updateQuantity(concert.id, quantity + 1)}
                     >
                       +
                     </Button>
@@ -176,12 +165,7 @@ export function CheckoutPage() {
                     variant="danger"
                     size="sm"
                     disabled={isSubmitting}
-                    onClick={() =>
-                      dispatch({
-                        type: 'REMOVE_FROM_CART',
-                        payload: { concertId: concert.id },
-                      })
-                    }
+                    onClick={() => removeFromCart(concert.id)}
                   >
                     Remove
                   </Button>
@@ -192,7 +176,7 @@ export function CheckoutPage() {
         </table>
       </div>
 
-      <div className={styles.footer}>
+      <div className={styles['checkout-footer']}>
         <strong>Total: {formatCurrency(totalAmount)}</strong>
         <Button disabled={isSubmitting} onClick={handleConfirmOrder}>
           {isSubmitting ? 'Confirming...' : 'Confirm Order'}

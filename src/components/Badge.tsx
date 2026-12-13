@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import styles from '@/styles/components/Badge.module.css';
+import styles from '@/index.module.css';
 
 export interface BadgeProps {
   variant?: 'default' | 'hot' | 'success' | 'muted';
@@ -7,5 +7,5 @@ export interface BadgeProps {
 }
 
 export function Badge({ variant = 'default', children }: BadgeProps) {
-  return <span className={`${styles.badge} ${styles[variant]}`}>{children}</span>;
+  return <span className={`${styles.badge} ${styles[`badge-${variant}`]}`}>{children}</span>;
 }

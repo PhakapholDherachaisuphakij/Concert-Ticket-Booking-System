@@ -1,18 +1,17 @@
 import { useState } from 'react';
+import styles from '@/index.module.css';
 import { Link, useLoaderData, useNavigate } from 'react-router';
 import { AddTicketModal } from '@/components/AddTicketModal';
 import { Badge } from '@/components/Badge';
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
-import { useAuth, useCart } from '@/context/AppContext';
-import type { ConcertDetailLoaderData } from '@/routes/concertRoutes';
-import styles from '@/styles/pages/ConcertDetailPage.module.css';
+import { useApp } from '@/context/AppContext';
+import type { concertDetailLoader } from '@/routes/concertRoutes';
 import { formatCurrency, formatDate } from '@/utils/formatters';
 
 export function ConcertDetailPage() {
-  const { concert } = useLoaderData<ConcertDetailLoaderData>();
-  const { isAuthenticated, isAdmin } = useAuth();
-  const { cart, dispatch } = useCart();
+  const { concert } = useLoaderData<typeof concertDetailLoader>();
+  const { isAuthenticated, isAdmin, cart, addToCart } = useApp();
   const navigate = useNavigate();
 
   const [showAddModal, setShowAddModal] = useState(false);
@@ -34,28 +33,28 @@ export function ConcertDetailPage() {
   };
 
   const handleConfirmAdd = (_concert: typeof concert, quantity: number) => {
-    dispatch({ type: 'ADD_TO_CART', payload: { concert, quantity } });
+    addToCart(concert, quantity);
     setShowAddModal(false);
   };
 
   return (
     <section>
-      <Link to="/concerts" className={styles.backLink}>
+      <Link to="/concerts" className={styles['concert-detail-back-link']}>
         &larr; Back to Concerts
       </Link>
 
-      <div className={styles.splitLayout}>
-        <div className={styles.posterWrapper}>
+      <div className={styles['concert-detail-split-layout']}>
+        <div className={styles['concert-detail-poster-wrapper']}>
           <img
             src={concert.imageUrl}
             alt={concert.title}
-            className={styles.posterImage}
+            className={styles['concert-detail-poster-image']}
           />
         </div>
 
-        <div className={styles.infoCard}>
-          <div className={styles.header}>
-            <div className={styles.badges}>
+        <div className={styles['concert-detail-info-card']}>
+          <div className={styles['concert-detail-header']}>
+            <div className={styles['concert-detail-badges']}>
               <Badge>{concert.genre}</Badge>
               {concert.isHot && <Badge variant="hot">HOT</Badge>}
             </div>
@@ -64,9 +63,9 @@ export function ConcertDetailPage() {
             </Badge>
           </div>
 
-          <h1 className={styles.title}>{concert.title}</h1>
+          <h1 className={styles['concert-detail-title']}>{concert.title}</h1>
 
-          <dl className={styles.metaGrid}>
+          <dl className={styles['concert-detail-meta-grid']}>
             <div>
               <dt>Artist</dt>
               <dd>{concert.artist}</dd>
@@ -91,7 +90,7 @@ export function ConcertDetailPage() {
             </div>
           </dl>
 
-          <div className={styles.actions}>
+          <div className={styles['concert-detail-actions']}>
             <Button disabled={isSoldOut || isMaxedInCart} onClick={handleAddTicket}>
               {isSoldOut
                 ? 'Sold Out'
@@ -103,7 +102,7 @@ export function ConcertDetailPage() {
             {isAdmin && (
               <Link
                 to={`/admin/concerts/${concert.id}/edit`}
-                className={styles.editLink}
+                className={styles['concert-detail-edit-link']}
               >
                 Edit Concert
               </Link>
@@ -114,7 +113,7 @@ export function ConcertDetailPage() {
 
       <Card>
         <h2>Concert Details</h2>
-        <p className={styles.muted}>
+        <p className={styles['concert-detail-muted']}>
           {concert.description || 'No additional description provided.'}
         </p>
       </Card>

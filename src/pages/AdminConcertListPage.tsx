@@ -1,32 +1,33 @@
 import { useState } from 'react';
+import styles from '@/index.module.css';
 import { Link, useLoaderData, useSubmit } from 'react-router';
 import { Badge } from '@/components/Badge';
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
 import { Modal } from '@/components/Modal';
-import { useAuth } from '@/context/AppContext';
-import styles from '@/styles/pages/AdminConcertListPage.module.css';
+import { useApp } from '@/context/AppContext';
+import type { concertsLoader } from '@/routes/concertRoutes';
 import type { Concert } from '@/types/concert.type';
 import { formatCurrency, formatDate } from '@/utils/formatters';
 
 export function AdminConcertListPage() {
-  const { concerts } = useLoaderData<{ concerts: Concert[] }>();
-  const { isAdmin } = useAuth();
+  const { concerts } = useLoaderData<typeof concertsLoader>();
+  const { isAdmin } = useApp();
   const submit = useSubmit();
   const [concertToDelete, setConcertToDelete] = useState<Concert | null>(null);
 
   if (!isAdmin) {
     return (
-      <Card className={styles.restricted}>
+      <Card className={styles['admin-concert-list-restricted']}>
         <h1>Admin Access Required</h1>
-        <p className={styles.muted}>
+        <p className={styles['admin-concert-list-muted']}>
           Only administrator accounts can access concert management.
         </p>
-        <div className={styles.actions} style={{ justifyContent: 'center' }}>
-          <Link to="/login" className={styles.newLink}>
+        <div className={styles['admin-concert-list-actions']} style={{ justifyContent: 'center' }}>
+          <Link to="/login" className={styles['admin-concert-list-new-link']}>
             Login as Admin
           </Link>
-          <Link to="/" className={styles.editLink}>
+          <Link to="/" className={styles['admin-concert-list-edit-link']}>
             Back to Concerts
           </Link>
         </div>
@@ -47,23 +48,23 @@ export function AdminConcertListPage() {
 
   return (
     <section>
-      <div className={styles.header}>
+      <div className={styles['admin-concert-list-header']}>
         <div>
           <h1>Admin Concert Management</h1>
-          <p className={styles.muted}>Create, update, mark hot, and remove concerts.</p>
+          <p className={styles['admin-concert-list-muted']}>Create, update, mark hot, and remove concerts.</p>
         </div>
-        <Link to="/admin/concerts/new" className={styles.newLink}>
+        <Link to="/admin/concerts/new" className={styles['admin-concert-list-new-link']}>
           + New Concert
         </Link>
       </div>
 
       {concerts.length === 0 ? (
-        <div className={styles.emptyState}>
+        <div className={styles['admin-concert-list-empty-state']}>
           <p>No concerts found. Create your first concert to get started.</p>
         </div>
       ) : (
-        <div className={styles.tableWrapper}>
-          <table className={styles.table}>
+        <div className={styles['admin-concert-list-table-wrapper']}>
+          <table className={styles['admin-concert-list-table']}>
             <thead>
               <tr>
                 <th>Title</th>
@@ -95,10 +96,10 @@ export function AdminConcertListPage() {
                     </Badge>
                   </td>
                   <td>
-                    <div className={styles.actions}>
+                    <div className={styles['admin-concert-list-actions']}>
                       <Link
                         to={`/admin/concerts/${concert.id}/edit`}
-                        className={styles.editLink}
+                        className={styles['admin-concert-list-edit-link']}
                       >
                         Edit
                       </Link>

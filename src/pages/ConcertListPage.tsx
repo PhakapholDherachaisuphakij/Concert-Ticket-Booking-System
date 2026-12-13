@@ -1,62 +1,20 @@
-import { useEffect, useState } from 'react';
-import { Form, Link, useLoaderData, useNavigate, useSubmit } from 'react-router';
+import { useState } from 'react';
+import styles from '@/index.module.css';
+import { Form, Link, useLoaderData, useNavigate } from 'react-router';
 import { AddTicketModal } from '@/components/AddTicketModal';
 import { Badge } from '@/components/Badge';
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
-import { useAuth, useCart } from '@/context/AppContext';
-import type { ConcertsLoaderData } from '@/routes/concertRoutes';
-import styles from '@/styles/pages/ConcertListPage.module.css';
+import { useApp } from '@/context/AppContext';
+import type { concertsLoader } from '@/routes/concertRoutes';
 import type { Concert } from '@/types/concert.type';
 import { formatCurrency, formatDate } from '@/utils/formatters';
 
-function buildFilterParams(search: string, genre: string, hot: boolean) {
-  const params: Record<string, string> = {};
-  if (search.trim()) {
-    params.search = search.trim();
-  }
-  if (genre) {
-    params.genre = genre;
-  }
-  if (hot) {
-    params.hot = 'true';
-  }
-  return params;
-}
-
 export function ConcertListPage() {
-  const { concerts, filters } = useLoaderData<ConcertsLoaderData>();
-  const submit = useSubmit();
+  const { concerts, search, genre, hotOnly } = useLoaderData<typeof concertsLoader>();
   const navigate = useNavigate();
-  const { isAuthenticated } = useAuth();
-  const { cart, dispatch } = useCart();
-
-  const [searchTerm, setSearchTerm] = useState(filters.search ?? '');
+  const { isAuthenticated, cart, addToCart } = useApp();
   const [selectedConcert, setSelectedConcert] = useState<Concert | null>(null);
-
-  useEffect(() => {
-    setSearchTerm(filters.search ?? '');
-  }, [filters.search]);
-
-  useEffect(() => {
-    if (searchTerm === (filters.search ?? '')) {
-      return;
-    }
-
-    const timer = window.setTimeout(() => {
-      submit(
-        buildFilterParams(searchTerm, filters.genre ?? '', Boolean(filters.hot)),
-        { method: 'get', replace: true, preventScrollReset: true },
-      );
-    }, 300);
-
-    return () => window.clearTimeout(timer);
-  }, [searchTerm, filters.search, filters.genre, filters.hot, submit]);
-
-  const handleResetFilters = () => {
-    setSearchTerm('');
-    submit({}, { method: 'get', replace: true, preventScrollReset: true });
-  };
 
   const handleAddTicket = (concert: Concert) => {
     if (!isAuthenticated) {
@@ -69,7 +27,7 @@ export function ConcertListPage() {
   };
 
   const handleConfirmAdd = (concert: Concert, quantity: number) => {
-    dispatch({ type: 'ADD_TO_CART', payload: { concert, quantity } });
+    addToCart(concert, quantity);
     setSelectedConcert(null);
   };
 
@@ -80,40 +38,33 @@ export function ConcertListPage() {
     ? Math.max(0, selectedConcert.availableSeats - selectedInCartQty)
     : 0;
 
-  const hasActiveFilters = Boolean(searchTerm || filters.genre || filters.hot);
+  const hasActiveFilters = Boolean(search || genre || hotOnly);
 
   return (
     <section>
-      <div className={styles.header}>
+      <div className={styles['concert-list-header']}>
         <div>
           <h1>All Concerts</h1>
-          <p className={styles.muted}>
+          <p className={styles['concert-list-muted']}>
             Discover upcoming live concerts, filter by genre or hot events, and add tickets to cart.
           </p>
         </div>
       </div>
 
-      <Form method="get" className={styles.filterBar} preventScrollReset>
+      <Form method="get" className={styles['concert-list-filter-bar']} key={JSON.stringify([search, genre, hotOnly])}>
         <input
           type="search"
           name="search"
-          className={styles.searchInput}
-          value={searchTerm}
-          onChange={(event) => setSearchTerm(event.target.value)}
+          className={styles['concert-list-search-input']}
+          defaultValue={search}
           placeholder="Search concert, artist, or venue..."
           aria-label="Search concerts"
         />
 
         <select
           name="genre"
-          className={styles.selectInput}
-          value={filters.genre ?? ''}
-          onChange={(event) =>
-            submit(
-              buildFilterParams(searchTerm, event.target.value, Boolean(filters.hot)),
-              { method: 'get', replace: true, preventScrollReset: true },
-            )
-          }
+          className={styles['concert-list-select-input']}
+          defaultValue={genre}
           aria-label="Filter by genre"
         >
           <option value="">All Genres</option>
@@ -127,35 +78,26 @@ export function ConcertListPage() {
           <option value="acoustic">Acoustic</option>
         </select>
 
-        <label className={styles.hotToggle}>
+        <label className={styles['concert-list-hot-toggle']}>
           <input
             type="checkbox"
             name="hot"
             value="true"
-            checked={Boolean(filters.hot)}
-            onChange={(event) =>
-              submit(
-                buildFilterParams(searchTerm, filters.genre ?? '', event.target.checked),
-                { method: 'get', replace: true, preventScrollReset: true },
-              )
-            }
+            defaultChecked={hotOnly}
           />
           <span>Hot Only</span>
         </label>
 
-        {hasActiveFilters && (
-          <Button variant="secondary" size="sm" onClick={handleResetFilters}>
-            Reset
-          </Button>
-        )}
+        <Button type="submit" size="sm">Search</Button>
+        {hasActiveFilters && <Link to="/concerts" className={styles['concert-list-details-link']}>Reset</Link>}
       </Form>
 
       {concerts.length === 0 ? (
-        <div className={styles.emptyState}>
+        <div className={styles['concert-list-empty-state']}>
           <p>No concerts match your current filters.</p>
         </div>
       ) : (
-        <div className={styles.grid}>
+        <div className={styles['concert-list-grid']}>
           {concerts.map((concert) => {
             const inCartQty =
               cart.find((entry) => entry.concert.id === concert.id)?.quantity ?? 0;
@@ -165,27 +107,27 @@ export function ConcertListPage() {
             return (
               <Card key={concert.id} hoverable>
                 {concert.imageUrl && (
-                  <Link to={`/concerts/${concert.id}`} className={styles.imageWrapper}>
+                  <Link to={`/concerts/${concert.id}`} className={styles['concert-list-image-wrapper']}>
                     <img
                       src={concert.imageUrl}
                       alt={concert.title}
-                      className={styles.cardImage}
+                      className={styles['concert-list-card-image']}
                       loading="lazy"
                     />
                   </Link>
                 )}
 
-                <div className={styles.badgeGroup}>
+                <div className={styles['concert-list-badge-group']}>
                   <Badge>{concert.genre}</Badge>
                   {concert.isHot && <Badge variant="hot">HOT</Badge>}
                   {isSoldOut && <Badge variant="muted">Sold Out</Badge>}
                 </div>
 
-                <h2 className={styles.title}>
+                <h2 className={styles['concert-list-title']}>
                   <Link to={`/concerts/${concert.id}`}>{concert.title}</Link>
                 </h2>
 
-                <div className={styles.meta}>
+                <div className={styles['concert-list-meta']}>
                   <span>Venue: {concert.venue}</span>
                   <span>Date: {formatDate(concert.date)}</span>
                   <span>
@@ -197,13 +139,13 @@ export function ConcertListPage() {
                   <strong>{formatCurrency(concert.price)}</strong>
                 </div>
 
-                <div className={styles.cardFooter}>
-                  <Link to={`/concerts/${concert.id}`} className={styles.detailsLink}>
+                <div className={styles['concert-list-card-footer']}>
+                  <Link to={`/concerts/${concert.id}`} className={styles['concert-list-details-link']}>
                     Details
                   </Link>
                   <Button
                     size="sm"
-                    className={styles.cartButton}
+                    className={styles['concert-list-cart-button']}
                     disabled={isSoldOut || isMaxedInCart}
                     onClick={() => handleAddTicket(concert)}
                   >

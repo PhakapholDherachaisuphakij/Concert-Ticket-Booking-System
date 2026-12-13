@@ -1,5 +1,3 @@
-import type { RequestOptions } from '@/types/api.type';
-
 const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL || 'http://localhost:3001';
 
@@ -13,37 +11,16 @@ export class ApiError extends Error {
   }
 }
 
-function buildUrl(
-  endpoint: string,
-  params?: Record<string, string | number | boolean | undefined>,
-): string {
-  const url = new URL(`${API_BASE_URL}${endpoint}`);
-
-  if (params) {
-    Object.entries(params).forEach(([key, value]) => {
-      if (value !== undefined && value !== '') {
-        url.searchParams.set(key, String(value));
-      }
-    });
-  }
-
-  return url.toString();
-}
-
 export async function apiRequest<T>(
   endpoint: string,
-  options: RequestOptions = {},
+  options: RequestInit = {},
 ): Promise<T> {
-  const { body, params, headers, ...rest } = options;
-  const url = buildUrl(endpoint, params);
-
-  const response = await fetch(url, {
-    ...rest,
+  const response = await fetch(`${API_BASE_URL}${endpoint}`, {
+    ...options,
     headers: {
       'Content-Type': 'application/json',
-      ...headers,
+      ...options.headers,
     },
-    body: body !== undefined ? JSON.stringify(body) : undefined,
   });
 
   if (!response.ok) {

@@ -1,6 +1,6 @@
 import { isRouteErrorResponse, Link, useRouteError } from 'react-router';
+import styles from '@/index.module.css';
 import { ApiError } from '@/api/client';
-import styles from '@/styles/pages/StatePage.module.css';
 
 export function ErrorPage() {
   const error = useRouteError();
@@ -22,10 +22,10 @@ export function ErrorPage() {
   }
 
   return (
-    <section className={styles.statePage} role="alert">
+    <section className={styles['state-state-page']} role="alert">
       <h1>{title}</h1>
-      <p className={styles.muted}>{message}</p>
-      <Link to="/" className={styles.linkBtn}>
+      <p className={styles['state-muted']}>{message}</p>
+      <Link to="/" className={styles['state-link-btn']}>
         Back to Concerts
       </Link>
     </section>

@@ -1,5 +1,5 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react';
-import styles from '@/styles/components/Button.module.css';
+import styles from '@/index.module.css';
 
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: 'primary' | 'secondary' | 'danger';
@@ -18,7 +18,7 @@ export function Button({
   return (
     <button
       type={type}
-      className={`${styles.btn} ${styles[variant]} ${styles[size]} ${className}`.trim()}
+      className={`${styles['button-btn']} ${styles[`button-${variant}`]} ${styles[`button-${size}`]} ${className}`.trim()}
       {...rest}
     >
       {children}

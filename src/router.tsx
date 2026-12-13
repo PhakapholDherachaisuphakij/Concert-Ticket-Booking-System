@@ -13,7 +13,6 @@ import { NotFoundPage } from '@/pages/NotFoundPage';
 import { RegisterPage } from '@/pages/RegisterPage';
 import {
   adminConcertsAction,
-  adminConcertsLoader,
   concertDetailLoader,
   concertFormAction,
   concertFormLoader,
@@ -62,7 +61,7 @@ export const router = createBrowserRouter([
       {
         path: 'admin',
         element: <AdminConcertListPage />,
-        loader: adminConcertsLoader,
+        loader: concertsLoader,
         action: adminConcertsAction,
       },
       {

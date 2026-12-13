@@ -1,12 +1,12 @@
 import { useState, type FormEvent } from 'react';
+import styles from '@/index.module.css';
 import { Link, useNavigate } from 'react-router';
 import { authApi } from '@/api/authApi';
 import { ApiError } from '@/api/client';
 import { Button } from '@/components/Button';
 import { Card } from '@/components/Card';
 import { FormField } from '@/components/FormField';
-import { useAppDispatch } from '@/context/AppContext';
-import styles from '@/styles/pages/AuthPage.module.css';
+import { useApp } from '@/context/AppContext';
 
 interface RegisterErrors {
   username?: string;
@@ -15,35 +15,32 @@ interface RegisterErrors {
 }
 
 export function RegisterPage() {
-  const dispatch = useAppDispatch();
+  const { login } = useApp();
   const navigate = useNavigate();
 
-  const [username, setUsername] = useState('');
-  const [password, setPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
   const [errors, setErrors] = useState<RegisterErrors>({});
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
-
-  const validate = (): RegisterErrors => {
-    const nextErrors: RegisterErrors = {};
-    if (username.trim().length < 2) {
-      nextErrors.username = 'Username must be at least 2 characters.';
-    }
-    if (password.length < 4) {
-      nextErrors.password = 'Password must be at least 4 characters.';
-    }
-    if (confirmPassword !== password) {
-      nextErrors.confirmPassword = 'Passwords do not match.';
-    }
-    return nextErrors;
-  };
 
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setSubmitError(null);
 
-    const validationErrors = validate();
+    const form = new FormData(event.currentTarget);
+    const username = String(form.get('username') ?? '').trim();
+    const password = String(form.get('password') ?? '');
+    const confirmPassword = String(form.get('confirmPassword') ?? '');
+
+    const validationErrors: RegisterErrors = {};
+    if (username.length < 2) {
+      validationErrors.username = 'Username must be at least 2 characters.';
+    }
+    if (password.length < 4) {
+      validationErrors.password = 'Password must be at least 4 characters.';
+    }
+    if (confirmPassword !== password) {
+      validationErrors.confirmPassword = 'Passwords do not match.';
+    }
     setErrors(validationErrors);
     if (Object.keys(validationErrors).length > 0) {
       return;
@@ -52,37 +49,32 @@ export function RegisterPage() {
     setIsSubmitting(true);
     try {
       const user = await authApi.register({ username, password });
-      dispatch({ type: 'LOGIN', payload: user });
+      login(user);
       navigate('/');
     } catch (error) {
-      if (error instanceof ApiError) {
-        setSubmitError(error.message);
-      } else {
-        setSubmitError('Unable to register. Please try again.');
-      }
+      setSubmitError(error instanceof ApiError ? error.message : 'Unable to register. Please try again.');
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <section className={styles.wrapper}>
+    <section className={styles['auth-wrapper']}>
       <Card>
         <h1>Create Account</h1>
-        <p className={styles.subtitle}>Register a standard user account to book concert tickets.</p>
+        <p className={styles['auth-subtitle']}>Register a standard user account to book concert tickets.</p>
 
         {submitError && (
-          <div className={styles.alertError} role="alert">
+          <div className={styles['auth-alert-error']} role="alert">
             {submitError}
           </div>
         )}
 
-        <form className={styles.form} onSubmit={handleSubmit} noValidate>
+        <form className={styles['auth-form']} onSubmit={handleSubmit} noValidate>
           <FormField label="Username" required error={errors.username}>
             <input
               type="text"
-              value={username}
-              onChange={(event) => setUsername(event.target.value)}
+              name="username"
               placeholder="Choose a username"
               autoComplete="username"
             />
@@ -91,8 +83,7 @@ export function RegisterPage() {
           <FormField label="Password" required error={errors.password}>
             <input
               type="password"
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
+              name="password"
               placeholder="At least 4 characters"
               autoComplete="new-password"
             />
@@ -101,8 +92,7 @@ export function RegisterPage() {
           <FormField label="Confirm Password" required error={errors.confirmPassword}>
             <input
               type="password"
-              value={confirmPassword}
-              onChange={(event) => setConfirmPassword(event.target.value)}
+              name="confirmPassword"
               placeholder="Repeat password"
               autoComplete="new-password"
             />
@@ -113,9 +103,9 @@ export function RegisterPage() {
           </Button>
         </form>
 
-        <p className={styles.footerText}>
+        <p className={styles['auth-footer-text']}>
           Already have an account?{' '}
-          <Link to="/login" className={styles.footerLink}>
+          <Link to="/login" className={styles['auth-footer-link']}>
             Login
           </Link>
         </p>
