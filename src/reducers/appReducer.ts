@@ -18,6 +18,7 @@ export function appReducer(state: AppState, action: AppAction): AppState {
       return {
         ...state,
         currentUser: null,
+        cart: [],
       };
     }
 
