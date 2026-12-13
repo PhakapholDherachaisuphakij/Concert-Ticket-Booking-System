@@ -1,6 +1,3 @@
-/**
- * Format a numeric amount as localized currency (defaults to THB).
- */
 export function formatCurrency(amount: number, currency = 'THB', locale = 'en-US'): string {
   return new Intl.NumberFormat(locale, {
     style: 'currency',
@@ -9,9 +6,6 @@ export function formatCurrency(amount: number, currency = 'THB', locale = 'en-US
   }).format(amount);
 }
 
-/**
- * Format an ISO date string into a readable short date.
- */
 export function formatDate(isoString: string, locale = 'en-US'): string {
   const date = new Date(isoString);
   if (Number.isNaN(date.getTime())) {
@@ -24,9 +18,6 @@ export function formatDate(isoString: string, locale = 'en-US'): string {
   }).format(date);
 }
 
-/**
- * Truncate long text with an ellipsis.
- */
 export function truncateText(text: string, maxLength = 100): string {
   if (text.length <= maxLength) {
     return text;

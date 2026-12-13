@@ -41,7 +41,6 @@ export const authApi = {
       });
     }
 
-    // Registration always assigns the standard "user" role (never "admin").
     const newUserPayload: User = {
       id: getNextNumericId(allUsers),
       username: trimmedUsername,

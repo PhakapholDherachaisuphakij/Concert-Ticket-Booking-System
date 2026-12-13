@@ -32,7 +32,6 @@ export function AppProvider({ children }: AppProviderProps) {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch {
-      // Ignore storage quota errors
     }
   }, [state]);
 
